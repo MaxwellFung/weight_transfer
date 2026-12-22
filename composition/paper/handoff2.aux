@@ -1,0 +1,113 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{cheng}
+\@writefile{toc}{\contentsline {section}{\numberline {1}What does each half of a graft contribute?}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Experiment 1. Which model supplies the fact?}{2}{section.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Can a frozen rotation retrieve facts learned only by the answerer? Each entry counts exact successes out of 1,024. A switch requires two correct, conflicting answers to the identical question. All interfaces use the same trained answerers.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:rotation}{{1}{2}{Can a frozen rotation retrieve facts learned only by the answerer? Each entry counts exact successes out of 1,024. A switch requires two correct, conflicting answers to the identical question. All interfaces use the same trained answerers}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Experiment 2. Can the answerer use a computation learned by the reader?}{2}{section.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces A held-out example from the ridge-map experiment. Both copies of SmolLM2 printed 8352 and stopped. We then repeated the same prefix and appended the operator instruction. Only the copy trained with state matching enabled Qwen2.5 to return \(83+52=135\) exactly. Neither hybrid received the string 8352.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:handoff}{{1}{3}{A held-out example from the ridge-map experiment. Both copies of SmolLM2 printed 8352 and stopped. We then repeated the same prefix and appended the operator instruction. Only the copy trained with state matching enabled Qwen2.5 to return \(83+52=135\) exactly. Neither hybrid received the string 8352}{figure.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Connect first.}{3}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Teach each model its own step.}{3}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Change how the reader learns.}{3}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Hold the answerer fixed and change the reader’s training}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Can Qwen finish the task on lists both readers decoded correctly? Each cell counts exact answers on the same 2,632 operator questions. Within a row only the reader changes.}}{3}{table.2}\protected@file@percent }
+\newlabel{tab:central}{{2}{3}{Can Qwen finish the task on lists both readers decoded correctly? Each cell counts exact answers on the same 2,632 operator questions. Within a row only the reader changes}{table.2}{}}
+\citation{cheng}
+\citation{bansal,chen,translatent,zimmermann,moschella}
+\citation{romero,plan}
+\@writefile{toc}{\contentsline {paragraph}{Which operations transfer?}{4}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Did the reader decode the numbers before the handoff?}{4}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}What the two interventions establish}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{How far does this division of labor extend?}{4}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Relation to prior work.}{4}{section*.7}\protected@file@percent }
+\bibcite{bansal}{{1}{2021}{{Bansal et~al.}}{{}}}
+\bibcite{chen}{{2}{2025}{{Chen et~al.}}{{}}}
+\bibcite{cheng}{{3}{2026}{{Cheng et~al.}}{{}}}
+\bibcite{romero}{{4}{2015}{{Romero et~al.}}{{}}}
+\bibcite{baek}{{5}{2025}{{Baek et~al.}}{{}}}
+\bibcite{translatent}{{6}{2026}{{Greenhalgh et~al.}}{{}}}
+\bibcite{zimmermann}{{7}{n.d.}{{Zimmermann and Boussard}}{{}}}
+\bibcite{jlens}{{8}{2026}{{Serdyuk and Ischenko}}{{}}}
+\bibcite{lin}{{9}{2026}{{Lin et~al.}}{{}}}
+\bibcite{moschella}{{10}{2023}{{Moschella et~al.}}{{}}}
+\bibcite{channels}{{11}{2026}{{Wenzel}}{{}}}
+\bibcite{latbench}{{12}{2026}{{Tao et~al.}}{{}}}
+\bibcite{plan}{{13}{2026}{{Ma and Rui}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{5}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Training, evaluation and reproduction}{6}{appendix.A}\protected@file@percent }
+\newlabel{app:details}{{A}{6}{Training, evaluation and reproduction}{appendix.A}{}}
+\@writefile{toc}{\contentsline {paragraph}{Scaled rotation.}{6}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ridge comparison.}{6}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Generating the examples.}{6}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Optimization.}{6}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scoring.}{7}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Reader objective and controls}{7}{appendix.B}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}What we change between the two readers}{7}{subsection.B.1}\protected@file@percent }
+\newlabel{sec:objective}{{B.1}{7}{What we change between the two readers}{subsection.B.1}{}}
+\newlabel{eq:loss}{{1}{7}{What we change between the two readers}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}A shorter prompt and a different answerer}{7}{subsection.B.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Swapping independently trained halves. Each cell gives exact accuracy (\%) on the same 128 printed pairs under two colors and four operators. The correct answers change with the pairing.}}{7}{table.3}\protected@file@percent }
+\newlabel{tab:partners}{{3}{7}{Swapping independently trained halves. Each cell gives exact accuracy (\%) on the same 128 printed pairs under two colors and four operators. The correct answers change with the pairing}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Would it be enough to pass the numbers as text?}{8}{subsection.B.3}\protected@file@percent }
+\newlabel{sec:text}{{B.3}{8}{Would it be enough to pass the numbers as text?}{subsection.B.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Three ways to supply Qwen3 with the decoded numbers. All use the nine pairings in Table~\ref {tab:partners}. The second and third rows run Qwen3 from the input layer.}}{8}{table.4}\protected@file@percent }
+\newlabel{tab:text}{{4}{8}{Three ways to supply Qwen3 with the decoded numbers. All use the nine pairings in Table~\ref {tab:partners}. The second and third rows run Qwen3 from the input layer}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}Which parts of the reader's output does the answerer use?}{8}{subsection.B.4}\protected@file@percent }
+\newlabel{sec:patch}{{B.4}{8}{Which parts of the reader's output does the answerer use?}{subsection.B.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Which states must change? Each column specifies the positions taken from the trained reader. All other positions come from the original reader. Entries are exact accuracy (\%) over three assignments per direction. This experiment uses separate fits from Table~\ref {tab:partners}.}}{8}{table.5}\protected@file@percent }
+\newlabel{tab:patch}{{5}{8}{Which states must change? Each column specifies the positions taken from the trained reader. All other positions come from the original reader. Entries are exact accuracy (\%) over three assignments per direction. This experiment uses separate fits from Table~\ref {tab:partners}}{table.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Can one position change the answer in a predictable way?}{8}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What did the transformation learn?}{8}{section*.15}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Accuracy (\%) on the original operator questions after changing the calibration data. We use the same SmolLM2 readers as in Table~\ref {tab:patch}.}}{9}{table.6}\protected@file@percent }
+\newlabel{tab:calibration}{{6}{9}{Accuracy (\%) on the original operator questions after changing the calibration data. We use the same SmolLM2 readers as in Table~\ref {tab:patch}}{table.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Controls for the reader-training comparison}{9}{appendix.C}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces What can read the four digits? The linear probe reads the same operand positions in every frozen reader. The graft uses the original question format and the scaled rotation. Entries are percentages across three new assignments, with 768 lists and 3,072 operator questions per condition. Both recipients use the same reader training protocol.}}{9}{table.7}\protected@file@percent }
+\newlabel{tab:new-controls}{{7}{9}{What can read the four digits? The linear probe reads the same operand positions in every frozen reader. The graft uses the original question format and the scaled rotation. Entries are percentages across three new assignments, with 768 lists and 3,072 operator questions per condition. Both recipients use the same reader training protocol}{table.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Can the operator skills change partners?}{9}{appendix.D}\protected@file@percent }
+\newlabel{app:partners-new}{{D}{9}{Can the operator skills change partners?}{appendix.D}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Nine pairings on the same operator task as the reader-objective comparison. All nine cells share the exact same archived midpoint rotation. Each cell is the percentage of 1,024 operator answers correct with state matching.}}{10}{table.8}\protected@file@percent }
+\newlabel{tab:new-grid}{{8}{10}{Nine pairings on the same operator task as the reader-objective comparison. All nine cells share the exact same archived midpoint rotation. Each cell is the percentage of 1,024 operator answers correct with state matching}{table.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Does the operator result extend across task families?}{10}{appendix.E}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces One frozen rotation per directed pair and fit, reused across four families. Each entry is exact free generation including the stop, pooled over three assignments. Text passes the actual state-matched reader's printed intermediate to the intact answerer. Format uses one pooled map across all four families. Both map fits use equal numbers of paired positions. All entries are percentages.}}{10}{table.9}\protected@file@percent }
+\newlabel{tab:universal}{{9}{10}{One frozen rotation per directed pair and fit, reused across four families. Each entry is exact free generation including the stop, pooled over three assignments. Text passes the actual state-matched reader's printed intermediate to the intact answerer. Format uses one pooled map across all four families. Both map fits use equal numbers of paired positions. All entries are percentages}{table.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Where must the reader put a value for its partner to use it?}{11}{appendix.F}\protected@file@percent }
+\newlabel{sec:order}{{F}{11}{Where must the reader put a value for its partner to use it?}{appendix.F}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Exact answers when the hint appears after or before the fields. Each cell contains 600 trials across five assignments. The same five assignments were used for both recipients.}}{11}{table.10}\protected@file@percent }
+\newlabel{tab:causal-order}{{10}{11}{Exact answers when the hint appears after or before the fields. Each cell contains 600 trials across five assignments. The same five assignments were used for both recipients}{table.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{Can a single token state change the answer?}{11}{section*.16}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The input to the original run still says 6 in both places. We replace only the reader's hidden state at the digit 4. In this trial, the answer changes exactly as if the digit to be moved into the first field had been 1. Labels and the operator common to both runs are omitted.}}{12}{figure.2}\protected@file@percent }
+\newlabel{fig:patch}{{2}{12}{The input to the original run still says 6 in both places. We replace only the reader's hidden state at the digit 4. In this trial, the answer changes exactly as if the digit to be moved into the first field had been 1. Labels and the operator common to both runs are omitted}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {G}Further tests of the teaching signal}{12}{appendix.G}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Which target states matter? Exact operator accuracy on all 3,072 questions per recipient. Every reader also learns to print the digits.}}{12}{table.11}\protected@file@percent }
+\newlabel{tab:new-masks}{{11}{12}{Which target states matter? Exact operator accuracy on all 3,072 questions per recipient. Every reader also learns to print the digits}{table.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {H}Testing one persistent interface}{12}{appendix.H}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Which step fails? Numbers are exact accuracies in percent. Native takes gold text. Clean graft gives the original reader the gold intermediate and uses the prose rotation. Base uses the original reader on the coded input. Output and matched refer to the two trained readers on that input. Wrong pairs the matched reader with the mismatched prose map.}}{12}{table.12}\protected@file@percent }
+\newlabel{tab:universal-diag}{{12}{12}{Which step fails? Numbers are exact accuracies in percent. Native takes gold text. Clean graft gives the original reader the gold intermediate and uses the prose rotation. Base uses the original reader on the coded input. Output and matched refer to the two trained readers on that input. Wrong pairs the matched reader with the mismatched prose map}{table.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{How much of the task format must calibration include?}{13}{section*.17}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Can the interface work on a family omitted from calibration? Each set of maps uses the same number of paired token positions. Reading pairs a generic continuation instruction with ordinary prose. Scaffold uses neutral fields inside the common case and answer format. Other three omits every prompt from the family being scored. Scores pool the three assignments for that recipient.}}{13}{table.13}\protected@file@percent }
+\newlabel{tab:calibration-cross}{{13}{13}{Can the interface work on a family omitted from calibration? Each set of maps uses the same number of paired token positions. Reading pairs a generic continuation instruction with ordinary prose. Scaffold uses neutral fields inside the common case and answer format. Other three omits every prompt from the family being scored. Scores pool the three assignments for that recipient}{table.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{Can prose-like task wording close the gap?}{13}{section*.18}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces What changes if the same four steps are taught and tested as sentence completions? Each recipient column gives exact stop-aware accuracy with its prose-only rotation. Each protocol has three independent task assignments. Text is the pipeline using the actual trained reader on the sentence format.}}{13}{table.14}\protected@file@percent }
+\newlabel{tab:sentence-control}{{14}{13}{What changes if the same four steps are taught and tested as sentence completions? Each recipient column gives exact stop-aware accuracy with its prose-only rotation. Each protocol has three independent task assignments. Text is the pipeline using the actual trained reader on the sentence format}{table.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{Does the result depend on the cut or model family?}{14}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Actual text generation and preservation.}{14}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Does it generalize to longer operands?}{14}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Does a prose interface carry anything at all?}{14}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Was the answer present before the model failed to stop?}{14}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Would more prose suffice?}{14}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why is record ordering a demanding control?}{15}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {I}A second task where a text handoff succeeds}{15}{appendix.I}\protected@file@percent }
+\newlabel{sec:two-hop}{{I}{15}{A second task where a text handoff succeeds}{appendix.I}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Following two links, then labeling the destination. The same 768 held-out graphs generate 1,536 labeling questions. Each reader is paired with the same fitted answerer within an assignment.}}{15}{table.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {J}Prospective tests of the limits of a frozen handoff}{15}{appendix.J}\protected@file@percent }
+\newlabel{app:followup}{{J}{15}{Prospective tests of the limits of a frozen handoff}{appendix.J}{}}
+\@writefile{toc}{\contentsline {paragraph}{Which part of the teaching signal is impossible to match?}{15}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Training and scoring for the position intervention.}{15}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Can two readers each supply one part of the answer?}{16}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Can we forecast success before training the reader?}{16}{section*.29}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Predicting the eventual accuracy of a state-matched graft. Historical means use three earlier fits for the same task, recipient and map. The second column is mean absolute error in percentage points. The third counts correct classifications of whether exact accuracy reaches 50\%.}}{16}{table.16}\protected@file@percent }
+\gdef \@abspage@last{16}

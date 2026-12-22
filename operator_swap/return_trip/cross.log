@@ -1,0 +1,126 @@
+✓ Initialized. View run at https://modal.com/apps/maxwellfung/main/ap-CNGhW3Vdf4RVH8jD8UI8ut
+✓ Created objects.
+├── ✓ Uploaded /Users/maxwellfung/platos_investigation/weight_transfer/operator_
+└── ✓ Created Function run.
+['q3b', 'sm'] [13, 11] [2048, 2048]
+['q3b', 'sm'] [13, 11] [2048, 2048]
+['q3b', 'sm'] [0.5, 0.5] 13117 frozen
+['q15', 'sm'] [13, 11] [1536, 2048]
+['q3b', 'sm'] [20, 17] [2048, 2048]
+['q3b', 'sm'] [0.5, 0.5] 13342 frozen
+['q15', 'sm'] [0.5, 0.5] 13117 frozen
+['q3b', 'sm'] [0.75, 0.75] 13117 frozen
+['q15', 'sm'] [13, 11] [1536, 2048]
+['q15', 'sm'] [20, 17] [1536, 2048]
+['q3b', 'sm'] [0.5, 0.5] train 0 1 6.673348252661526e-06
+['q15', 'sm'] [0.75, 0.75] 13117 frozen
+['q15', 'sm'] [0.5, 0.5] 13342 frozen
+['q3b', 'sm'] [0.5, 0.5] train 1 1 5.0433664000593126e-05
+['q15', 'sm'] [0.5, 0.5] train 0 1 8.808783604763448e-05
+['q3b', 'sm'] [0.75, 0.75] train 0 1 0.0020428516436368227
+['q3b', 'sm'] [0.5, 0.5] train 0 1 9.76970204646932e-06
+['q15', 'sm'] [0.75, 0.75] train 0 1 0.027891019359230995
+['q15', 'sm'] [0.5, 0.5] train 0 1 0.0005644535413011909
+['q3b', 'sm'] [0.5, 0.5] train 0 0 4.080134203832131e-06
+['q3b', 'sm'] [0.75, 0.75] train 1 1 0.0010818976443260908
+['q15', 'sm'] [0.5, 0.5] train 1 1 5.0433664000593126e-05
+['q3b', 'sm'] [0.5, 0.5] train 1 1 4.2747731640702114e-05['q15', 'sm'] 
+[0.75, 0.75] train 1 1 0.0010818976443260908
+['q3b', 'sm'] [0.5, 0.5] train 1 0 0.00015082952450029552
+ERROR KeyError('template')
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1031, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 191, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 289, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cross.py", line 251, in run
+    maps[r]["informed"] = (maps[r]["template"][0], fit(after[d], after[r]))
+                           ~~~~~~~^^^^^^^^^^^^
+KeyError: 'template'
+['q15', 'sm'] [0.5, 0.5] train 1 1 4.2747731640702114e-05
+['q3b', 'sm'] [0.75, 0.75] train 0 0 0.0007752719684503973
+['q15', 'sm'] [0.75, 0.75] train 0 0 0.0001995737402467057
+['q15', 'sm'] [0.5, 0.5] train 0 0 9.044093894772232e-05
+['q3b', 'sm'] [0.5, 0.5] train 0 0 7.970807200763375e-05
+['q15', 'sm'] [0.75, 0.75] ['q15', 'sm'] [0.5, 0.5] train 0 0train 1 0 5.259163663140498e-05
+ 0.0002474341890774667
+['q3b', 'sm'] [0.75, 0.75] train 1 0 5.259163663140498e-05
+ERROR KeyError('template')
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1031, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 191, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 289, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cross.py", line 251, in run
+    maps[r]["informed"] = (maps[r]["template"][0], fit(after[d], after[r]))
+                           ~~~~~~~^^^^^^^^^^^^
+KeyError: 'template'
+ERROR KeyError('template')
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1031, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 191, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 289, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cross.py", line 251, in run
+    maps[r]["informed"] = (maps[r]["template"][0], fit(after[d], after[r]))
+                           ~~~~~~~^^^^^^^^^^^^
+KeyError: 'template'
+['q15', 'sm'] [0.5, 0.5] train 1 0 0.00015082952450029552
+ERROR KeyError('template')
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1031, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 191, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 289, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cross.py", line 251, in run
+    maps[r]["informed"] = (maps[r]["template"][0], fit(after[d], after[r]))
+                           ~~~~~~~^^^^^^^^^^^^
+KeyError: 'template'
+['q3b', 'sm'] [0.5, 0.5] train 1 0 4.9873309762915596e-05
+Traceback (most recent call last):
+ERROR KeyError('template')
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1031, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 191, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 289, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cross.py", line 251, in run
+    maps[r]["informed"] = (maps[r]["template"][0], fit(after[d], after[r]))
+                           ~~~~~~~^^^^^^^^^^^^
+KeyError: 'template'
+['q15', 'sm'] [0.5, 0.5] train 1 0 4.9873309762915596e-05
+ERROR KeyError('template')
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1031, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 191, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 289, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cross.py", line 251, in run
+    maps[r]["informed"] = (maps[r]["template"][0], fit(after[d], after[r]))
+                           ~~~~~~~^^^^^^^^^^^^
+KeyError: 'template'
+Stopping app - local entrypoint completed.
+✓ App completed. View run at https://modal.com/apps/maxwellfung/main/ap-CNGhW3Vdf4RVH8jD8UI8ut

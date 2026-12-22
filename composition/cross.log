@@ -1,0 +1,42 @@
+✓ Initialized. View run at https://modal.com/apps/maxwellfung/main/ap-BuWz5PfzwL2D6YTmxRAyJu
+✓ Created objects.
+├── ✓ Uploaded /Users/maxwellfung/platos_investigation/weight_transfer/compositi
+└── ✓ Created Function run.
+sm q3b 0 frozen
+sm sm q3b 0 frozen
+q3b 0 frozen
+sm reader 598 0.018247228115797043
+sm reader 598 0.018247228115797043
+sm reader 598 0.018247228115797043
+q3b answerer 3.975390791310929e-05
+q3b answerer 0.00026069089653901756
+q3b answerer 1.587067345099058e-05
+sm q3b 1 frozen
+sm q3b 1 frozen
+sm reader 594 0.014334870502352715
+saved 0_0 52.762625217437744
+saved 0_2 53.87287139892578
+sm reader 594 0.014334870502352715
+saved 0_1 55.41094493865967
+sm q3b 1 frozen
+sm q3b 2 frozen
+sm q3b 2 frozen
+sm reader 594 0.014334870502352715
+q3b answerer 0.00026069089653901756
+sm reader 572 0.013785549439489841
+q3b answerer 3.975390791310929e-05
+sm reader 572 0.013785549439489841
+q3b answerer 1.587067345099058e-05
+saved 1_0 50.378552198410034
+q3b answerer 0.00026069089653901756
+saved 1_1 53.4771294593811
+sm q3b 2 frozen
+q3b answerer 3.975390791310929e-05
+sm reader 572 0.013785549439489841
+saved 1_2 44.29327464103699
+saved 2_0 47.24238300323486
+saved 2_1 52.46911954879761
+q3b answerer 1.587067345099058e-05
+saved 2_2 45.929357051849365
+Stopping app - local entrypoint completed.
+✓ App completed. View run at https://modal.com/apps/maxwellfung/main/ap-BuWz5PfzwL2D6YTmxRAyJu

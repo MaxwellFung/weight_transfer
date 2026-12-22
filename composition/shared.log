@@ -1,0 +1,26 @@
+✓ Initialized. View run at https://modal.com/apps/maxwellfung/main/ap-3YdYmVIg3HGyCVF7zoslws
+✓ Created objects.
+├── ✓ Uploaded /Users/maxwellfung/platos_investigation/weight_transfer/compositi
+└── ✓ Created Function run.
+sm q15 maps locked 1000
+sm q3b maps locked 1000
+q3b sm maps locked 1000
+sm q15 facts {'native': 999, 'prose': 119, 'pooled': 589, 'static': 352, 'misaligned': 0, 'random': 90}
+q3b sm facts {'native': 1000, 'prose': 22, 'pooled': 122, 'static': 138, 'misaligned': 0, 'random': 30}
+sm q3b facts {'native': 999, 'prose': 44, 'pooled': 519, 'static': 161, 'misaligned': 0, 'random': 52}
+q15 sm maps locked 1000
+q15 answerer 0.0003745216235984117
+sm answerer 0.0009593528811819851
+q3b answerer 0.0013011146802455187
+sm q15 ops {'native': 998, 'prose': 0, 'pooled': 0, 'static': 0, 'misaligned': 0, 'random': 0}
+q3b sm ops {'native': 988, 'prose': 0, 'pooled': 0, 'static': 0, 'misaligned': 0, 'random': 0}
+sm q3b ops {'native': 1015, 'prose': 0, 'pooled': 0, 'static': 0, 'misaligned': 0, 'random': 0}
+q15 sm facts {'native': 1000, 'prose': 18, 'pooled': 325, 'static': 137, 'misaligned': 0, 'random': 20}
+saved q3b sm 41.49260711669922
+saved sm q15 43.410619020462036
+saved sm q3b 48.02061653137207
+sm answerer 0.010152438655495644
+q15 sm ops {'native': 996, 'prose': 0, 'pooled': 0, 'static': 0, 'misaligned': 0, 'random': 0}
+saved q15 sm 72.09625959396362
+Stopping app - local entrypoint completed.
+✓ App completed. View run at https://modal.com/apps/maxwellfung/main/ap-3YdYmVIg3HGyCVF7zoslws

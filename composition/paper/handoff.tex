@@ -1,0 +1,517 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,float,needspace,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\definecolor{transferblue}{HTML}{135B83}
+\definecolor{controlgray}{HTML}{485565}
+\definecolor{controlamber}{HTML}{A34A12}
+\newcommand{\sym}{\texttt{\#\#\#}}
+\newcommand{\toQ}{\(\rightarrow\)}
+\newcommand{\tabs}{\centering\small\renewcommand{\arraystretch}{1.12}}
+\title{Grafting Language Models: Transferring an Entire Prompt with a Procrustes Rotation and One Global Scale}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+\begin{abstract}
+\raggedright\frenchspacing
+\emph{Plato's Key} showed that one language model can use another's representation of a factual subject. Can one model read an entire question for another to answer? We grafted the first half of one model onto the second half of another with a Procrustes rotation and one global scale. As in \emph{Plato's Key}, we fitted the map in closed form. We froze it before teaching the facts. Only the answering model learned the facts. For example, SmolLM2 read “What is the capital of Lorelessa?” and Qwen answered “Tripoli.” We tested 1,024 facts taught in groups of 16. When we rephrased the questions, Qwen recalled the correct fact from SmolLM2's prompt in 74.0\% of cases. With the roles reversed, SmolLM2 recalled the correct fact in 37.6\% of cases. Because the reader never learned the assigned facts, it could not have passed along a memorized answer. To answer correctly, the recipient had to understand from the transferred prompt both which country the question named and which fact about that country to retrieve from its own weights. In a follow-up experiment, the SmolLM2-to-Qwen hybrid autoregressively reproduced 7 of 48 passages exactly. Given the correct prefix at each step, it predicted 81.5\% of tokens correctly. These experiments extend the scaled rotation of \emph{Plato's Key} from a single subject to an entire processed prompt.
+\end{abstract}
+
+\section{Introduction}
+
+\emph{Plato's Key} showed that one model can use another model's mapped representation of a factual subject. In its example, the recipient has already read a question about Germany. Replacing its state for Germany with the donor's mapped state for France changes the answer from Berlin to Paris \citep{cheng}.
+
+We ask whether the transfer can carry the \emph{whole question}. One model reads every token and passes the mapped sequence to the upper half of a second model. The second model's lower half never sees the question. This tests whether a rotation and one global scale can transfer enough context for the recipient to understand both who the question is about and what fact it requests.
+
+Our main test gives each fictional country eight city-valued attributes. Knowing the country narrows the answer to eight cities. The question must distinguish among them. Only the answerer learns these assignments, and its lower layers never read the question during the handoff. On a held-out question format, SmolLM2 reading into Qwen yielded 74.0\% exact recall, compared with 37.6\% in reverse. A response determined by the country alone could reach at most 12.5\%.
+
+Earlier work already stitched whole language-model sequences and evaluated the resulting predictions \citep{baek,chen,translatent}. Which half supplies the answer? We hold the reader and map fixed and change which city the answerer learned for exactly the same question. This lets us test whether the interface still works for facts assigned after calibration.
+
+We also examine how recall changes with the number of facts taught together, whether the two halves can combine separately learned aliases and facts, and how far the handoff extends to operator computation and autoregressive generation.
+
+\section{Experimental design}
+
+\subsection{How we connect the models}
+The \emph{reader} supplies the first half of the network and the \emph{answerer} supplies the second. In the main geography experiment we graft SmolLM2-1.7B-Instruct and Qwen2.5-1.5B-Instruct in both directions. We call each combination a \emph{hybrid}. The operator experiments below also use Qwen3-1.7B-Base as an answerer.
+
+\paragraph{Primary factual protocol.}
+Following \citet{cheng}, we center the paired states, solve the orthogonal Procrustes problem by singular value decomposition, and multiply by one scale to match their overall spread. The same map acts on every token. We fit it without gradients, separately for each direction, using midpoint states at common character endpoints in 4,000 unanswered geography prompts about unrelated subjects and 768 prose excerpts. Geography calibration uses the two training frames and all eight attribute names. Each answerer fit updates only its upper half for 80 AdamW steps on 32 prompts (two countries, eight facts each, two wordings), in minibatches of eight. The reader, map, embeddings and prediction head stay frozen. Evaluation retokenizes the prompt and each generated continuation with the reader's tokenizer. We score exact city text and the answerer's stop token using greedy generation over the full vocabulary. The two directions have separate maps. Section~\ref{sec:audit} examines which parts of the question and calibration this procedure needs.
+
+\begin{figure}[ht]\centering
+\fbox{\begin{minipage}{.90\linewidth}\centering
+Which city serves as the largest city in Norolia?\\[3pt]
+SmolLM2 reads every token \(\longrightarrow\) Frozen scaled rotation\\[4pt]
+\begin{tabular}{cc}
+\(\swarrow\) Qwen learned assignment A & Qwen learned assignment B \(\searrow\)\\
+\textbf{Luanda} & \textbf{Sofia}
+\end{tabular}
+\end{minipage}}
+\caption{One recorded question, two correct answers. Each copy of Qwen received the same mapped prompt and returned the city it had learned.}\label{fig:facts}
+\end{figure}
+\section{Results}
+
+\subsection{Which of eight facts does the question request?}
+A country name alone might cue its capital. To test this, we assigned each of 128 fictional countries eight different cities as its capital, largest city, oldest city, main port, financial center, university town, former capital and rail hub. Each fresh answerer learned two countries (16 distinct city answers) in two question formats. We reserved three further formats from both map fitting and answerer training. An answer based only on the country can be correct on at most one of its eight questions in any format (12.5\%). An answer based only on the attribute can be right for at most one of the two countries (50\%).
+
+On a held-out question format, exact recall with the scaled rotation was 758/1,024 (74.0\%) with Qwen answering and 385/1,024 (37.6\%) in reverse. Weighted ridge scored 691 and 360 on the same trained answerers. Mispairing subjects when fitting the rotation reduced recall to 0 and 17. The intact answerers scored 990/1,024 and 632/1,024 on the same questions. In the earlier ridge experiment, replacing the attribute with a paraphrase gave 65.3\% and 35.4\%, respectively. We then put two attributes in the same prompt and reversed their order. For example, the Qwen hybrid answered “For Lorunia, name its financial center rather than its university town” with “Cairo,” and the reverse request with “Tirana.” Both answers were correct on 102/512 such pairs for Qwen and 43/512 for SmolLM2, versus 14/512 and 0/512 with mismatched calibration. The intact answerers solved 348/512 and 349/512 pairs. These results rule out an entity-only lookup as the sole explanation. The paired test shows sensitivity to word order in some cases; always selecting the first-mentioned attribute remains a possible strategy for this format.
+
+\begin{table}[ht]\tabs
+\caption{Can a frozen rotation retrieve facts learned only by the answerer? Each entry counts exact successes out of 1,024. A switch requires two correct, conflicting answers to the identical question. All interfaces use the same trained answerers.}\label{tab:rotation}
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Qwen answers}&\multicolumn{2}{c}{SmolLM2 answers}\\
+Interface & Recall & Switch & Recall & Switch\\\midrule
+Scaled rotation &758&549&385&143\\
+Weighted ridge &691&469&360&129\\
+Mismatched rotation &0&0&17&0\\
+Intact answerer &990&966&632&434\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How much of the result can two keywords explain?}
+\label{sec:audit}
+With the scaled rotation, the country and attribute alone yielded 65.4\% recall with Qwen answering and 28.7\% in reverse. The complete question yielded 73.8\% and 36.8\% in this independent rerun. Thus two keywords carry much of the information used by the graft. The following ridge controls examine the contribution of wording and calibration in more detail. We repeated the 64 two-country fits per direction and changed only the question presented to each fitted graft. The full-question control uses the original held-out frame. The keyword prompt contains just the same country and attribute separated by a comma and followed by a question mark. The first two rows of Table~\ref{tab:cueaudit} test either cue alone. All conditions use the same full-vocabulary greedy decoder with exact text and stopping required. We report the within-rerun comparison because independent fits show small numerical differences.
+
+\begin{table}[H]\tabs
+\caption{What must the reader see with ridge? Independent rerun. The first six rows score individual prompts (1,024 per row and direction). The last row scores complete sets of four requests (512 sets). All entries are percentages. The intact columns use the answerer's own lower layers.}
+\label{tab:cueaudit}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Qwen answers}&\multicolumn{2}{c}{SmolLM2 answers}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Input &Graft&Intact&Graft&Intact\\\midrule
+Country alone &8.4&10.2&0.5&1.4\\
+Attribute alone &32.8&41.9&0.1&21.3\\
+Country and attribute &59.3&87.2&17.8&56.1\\
+Full question, held-out wording &68.4&97.9&34.7&63.2\\
+Requested attribute occurs first &47.2&83.6&29.7&82.9\\
+Requested attribute occurs last &60.2&91.6&34.6&83.8\\
+All four paired requests correct &18.8&65.0&4.9&50.8\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Two keywords explain much of Qwen's performance. Restoring the full question improves recall by 9.1 percentage points (paired 95\% percentile bootstrap interval 4.7--13.4) with Qwen answering and 16.9 points (12.8--21.2) in reverse. We resampled the 64 fitted banks with replacement 10,000 times, keeping every prompt and method for a bank together. These intervals condition on our question frames and checkpoints. A well-formed sentence also resembles the training prompts more closely, so this gain alone cannot establish a need for syntax. Requiring the graft to answer the same relation correctly for \emph{both} countries gives 46.7\% and 11.3\% of 512 pairs, respectively. No fixed relation-only response can pass such a pair.
+
+\paragraph{Can the answerer always choose the first city role mentioned?}
+For each country and pair of attributes A and B, we tested “name its A rather than its B” and “rather than its B, name its A,” then exchanged A and B in both requests. Each set uses the same words and requires two different cities, each twice. The graft got all four requests right on 96/512 sets with Qwen answering and 25/512 with SmolLM2 answering. Mispairing the calibration prompts gave 11/512 and 0/512. A rule that always selects the first or last attribute cannot pass a complete set. A rule that extracts the attribute immediately after “name its” still can. This is evidence for selecting the requested relation across these clause orders; it leaves broader compositional interpretation open.
+
+\paragraph{How much does calibration on question frames help?}
+On the full held-out question, the graft scored 68.4\% with the matched map, 25.8\% with mismatched calibration subjects, and 41.7\% with a prose-only map when Qwen answered. The corresponding scores with SmolLM2 answering were 34.7\%, 1.4\% and 0.3\%. The matched-minus-mismatched differences were 42.6 points (paired 95\% interval 39.2--46.0) and 33.3 points (30.2--36.4). The prose-only control uses fewer aligned positions, so this comparison confounds calibration content and size. A held-out test frame does not make the map task-independent.
+
+\paragraph{Can the same reader prompt elicit two conflicting learned answers?}
+Figure~\ref{fig:facts} shows a successful switch. Table~\ref{tab:rotation} counts these switches in both directions. For every country we reassigned its eight cities so that every answer changed while the set of possible cities stayed identical. We repeated the upper-half training from the original checkpoint with the same prompts, training order and hyperparameters. The reader, test question and midpoint map were held fixed across the two answerers. Both assignments shared the same fitted rotation in memory.
+
+Qwen returned the correct city under \emph{both} assignments on 549/1,024 identical questions. The paired ridge comparison scored 469/1,024; the intact answerers scored 966/1,024. In reverse the counts were 143, 129 and 434. The mismatched rotation scored zero in both directions. With Qwen answering, rotation improved on ridge by 7.8 percentage points (paired 95\% percentile bootstrap interval 4.7--11.0, resampling the 64 fitted banks). In reverse the difference was 1.4 points ($-0.9$ to 3.6). A reader that passed along a single city could never give both correct answers on one question. A reader that passed along which country and attribute to look up could.
+
+\subsection{Can the graft generate a passage from its title?}
+Each answerer learned 24 passages in its upper half in 120 AdamW steps. We restarted from the pretrained checkpoint for a second assignment of titles to the same texts. The map had been fitted on 4,000 unrelated title prompts and 768 prose prefixes. At each greedy step the reader processed the title and the text generated so far. Exact recall required the full target followed by the end-of-sequence (EOS) token.
+
+With SmolLM2 reading, the rotation graft reproduced 7/48 passages exactly (six sentences and one short paragraph). In reverse it reproduced 3/48, all sentences. Each intact answerer reproduced all 48. Mismatched rotations reproduced 3/48 and 1/48; ridge reproduced 8/48 and 2/48. Neither rotation graft finished a long passage exactly. Given the correct prefix at every step, Qwen predicted 1,727/2,118 passage tokens correctly (81.5\%), and SmolLM2 predicted 1,584/2,114 (74.9\%). This token score excludes EOS.
+
+\subsection{Capital and language recall at different training set sizes}
+In an initial ridge experiment, we assigned each of eight fictional countries a capital and a language. A fixed seed (42) samples each attribute independently without replacement from the corresponding field in the public \href{https://github.com/mledoze/countries/tree/9da93bc44b63ac100078aee84f6118eec7af1f0e}{World Countries database}, using UN members with one listed capital and one listed language. For Norenna, the assignments were Banjul and Arabic. We fitted the midpoint map on unrelated subjects in the same question formats and on prose. We then froze the map and taught only the answering model's upper half with 120 AdamW steps. We tested the same prompts on the intact answerer and on the graft.
+
+With SmolLM2 reading and Qwen2.5 answering, the graft answered both “What is the capital of Norenna?” and “What language is spoken in Norenna?” correctly. Across all countries it gave the exact answer and stopped on 9/16 questions, compared with 3/16 in the reverse direction. The intact answerers each scored 16/16. Misaligning calibration prompts gave 2/16 and 0/16. These are two directions on one assignment of eight countries.
+
+We also trained each answerer to give both facts in two sentences. Each intact answerer reproduced all eight completions exactly. Neither graft reproduced any. Given the correct prefix before each prediction, the grafts predicted 126/152 and 102/149 answer tokens correctly, respectively. Many of those tokens belong to the recurring sentence frame. Free generation tests whether the graft can sustain the answer on its own.
+
+\paragraph{Scaling to 1,000 facts.}
+We assigned a capital and a language to each of 500 fictional countries and shuffled the countries into groups of eight. Each fit started from a fresh pretrained answerer and trained its upper half on 16 short answers and eight two-sentence answers for 20 epochs. Four previously scored countries filled the final group; each fact contributed once to the reported accuracy. With SmolLM2 reading and Qwen answering, exact recall was 615/1,000. The reverse direction scored 313/1,000. Changing only the country to another in the group with a different assigned answer elicited the original answer in 4.4\% and 4.8\% of comparisons. Exact two-sentence recall was 32/500 and 0/500, respectively.
+
+Using the same assignments, midpoint maps and number of exposures per prompt, we then trained each answerer on all 1,000 facts together. Intact Qwen and SmolLM2 recalled 999 and 995 facts, respectively. The corresponding hybrids recalled only 96 and 33. Thus both answerers learned nearly every fact even in the larger fit, but substantially fewer answers could be retrieved through the midpoint handoff.
+
+Repeating the 1,000-fact comparison with scaled rotation gave 65.9\% with Qwen answering in groups of 16 and 11.8\% when taught all 1,000 together. In reverse the scores were 45.7\% and 4.0\%. The rotation therefore leaves a substantial gap between small and large training sets.
+
+\subsection{The reader knows the aliases; the answerer knows the facts}
+
+On the original alias wording, replacing ridge with rotation changed recall from 60.7\% to 57.7\% for Qwen2.5 and from 70.4\% to 69.4\% for Qwen3. The following breakdown uses ridge. The reader learned alias-to-person links from neutral sentences. It never saw the countries or any of the fact questions. The answerer learned four country facts for each person under their real identifier. It never saw the aliases. We assigned the same 100 aliases to different people on two fictional teams, so the reader had to use the team label as well as the alias.
+
+For example, in one assignment the alias \texttt{Continuing} referred to \texttt{Team} on Red and \texttt{Golf} on Blue. The hybrid correctly gave Thailand and Cuba as their respective birth countries. When we asked where they lived, it gave Belgium and Scotland. All four possible answers for a given person were countries, so identifying the person and guessing the type of answer would leave the question unresolved.
+
+\begin{table}[H]\tabs
+\caption{Resolving aliases across models. We score the most likely token over the full vocabulary on 2,400 questions per column. SmolLM2 reads for both answerers.}
+\label{tab:facts}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Input and model & Qwen2.5 & Qwen3\\\midrule
+Real identifier, intact answerer &100.0\%&100.0\%\\
+Real identifier, original reader through the map &66.7\%&74.5\%\\
+Alias, trained reader through the map &\textbf{60.7\%}&\textbf{70.4\%}\\
+Alias, original reader through the map &2.9\%&3.0\%\\\midrule
+Reworded, real identifier, intact answerer &25.3\%&17.5\%\\
+Reworded, alias, trained reader through the map &7.8\%&7.5\%\\\bottomrule
+\end{tabular*}
+\end{table}
+
+The reader's training cannot explain the country answers because it never received country facts. The alias hybrid is 6.0 and 4.1 points below the same answerers given the true name through the map. The original, untrained reader using the alias scores 2.9\% and 3.0\%, and relation and team shuffles are near chance. These controls show that the trained reader contributes the alias identity while the answerer supplies its stored fact. Rewording remains a serious limitation: hybrid recall falls to 7.8\% and 7.5\%, while the intact answerers also struggle.
+
+
+\subsection{A controlled operator experiment isolates the reader's training objective}
+
+SmolLM2 learned to decode lists of digits. Qwen separately learned to apply an operator to the decoded numbers. We compared two readers trained to print the decoded list. One also learned to match its own midpoint states on the corresponding plain digits (Appendix~\ref{app:operators}). Neither graft received the printed list. There were 658 lists out of 768 that both readers decoded correctly. On those lists, changing only the reader's training objective raised Qwen2.5's accuracy by 64.7 percentage points and Qwen3's by 68.0 points. The comparison over all lists gave a similar result (Table~\ref{tab:main}).
+
+\begin{table}[H]\tabs
+\caption{Exact answers with the same prompt prefix. For each answerer we keep its weights and the ridge map fixed across columns. Each list yields four operator questions.}
+\label{tab:main}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Test & Output training alone & Add state matching\\\midrule
+Reader alone, all lists & 661/768 (86.1\%) & 764/768 (99.5\%)\\
+Qwen2.5, all questions & 4/3,072 (0.1\%) & 2,000/3,072 (65.1\%)\\
+Qwen3, all questions & 14/3,072 (0.5\%) & 2,121/3,072 (69.0\%)\\\midrule
+Qwen2.5, lists both solved & 3/2,632 (0.1\%) & \textbf{1,705/2,632 (64.8\%)}\\
+Qwen3, lists both solved & 13/2,632 (0.5\%) & \textbf{1,804/2,632 (68.5\%)}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With scaled rotation, the same 658 shared successes gave 0/2,632 and 1,902/2,632 (72.3\%) for output training alone and added state matching with Qwen2.5. Qwen3 gave 7/2,632 and 1,572/2,632 (59.7\%). The reader's training objective mattered with either map. The second reader's higher decoding accuracy cannot account for the gap on the 658 shared successes. On these lists we could exchange one reader for the other without changing a single digit of its answer, yet Qwen's ability to finish the task changed substantially.
+
+
+\section{Discussion and limitations}
+
+The primary geography result measures retrieval through an entire sequence of mapped states. A correct city can be recovered from an entity and a relation. Thus success can establish joint access to those two pieces of information even if much of the sentence is redundant. Section~\ref{sec:audit} tests that simpler account directly. Appendix~\ref{app:audit} gives interventions that separate behavioral transfer, its causal mechanism, and claims about shared geometry.
+
+\paragraph{How typical is this pair?}
+A separate ridge-based factual sweep paired eight checkpoints in all 56 directions. It taught the final quarter of each answerer four single-token attributes for 250 fictional agents jointly, and scored the top token across four assignments. On the original wording, median recall was 15.4\% across 34 cross-family directions and 63.3\% across 22 within-family directions. On rewording, cross-family median recall fell to 1.2\%; even the intact answerers had a median of only 5.2\% on that wording across those directions. These checkpoints share families and the task differs from the eight-attribute experiment. The 74.0\% rotation result should therefore be read as a demonstrated operating point for a specific pair, bank size and training protocol.
+
+\paragraph{What does a correct answer tell us?}
+A model can give the right answer using work done after the point at which we stop it. It might also have the answer available earlier in a form the map cannot translate. A failed handoff alone cannot distinguish these explanations. State matching gives the reader a specific intermediate target that the map was fitted to translate. It requires access to the decoded input during training. We have yet to show how to choose such a target when the intermediate result is unknown. The same-prefix comparison uses one reader family and two related answerers. Our synthetic codes let us specify exactly what should transfer. They leave open whether the same approach works for tasks such as interpreting a paragraph or planning a proof.
+
+\paragraph{Related work.}
+The Platonic Representation Hypothesis proposes that independently trained networks develop similar representations of the world \citep{huh}. Model stitching tests whether one network can continue from another's hidden states \citep{bansal,chen}. \citet{chen} jointly train two maps to reconstruct corresponding hidden states and apply one map per handoff and test downstream prediction. Their within-family stitching establishes that one model can continue from another. Prediction on ordinary text leaves open whether the reader already supplied information about the answer. Here we create contradictory assignments after calibration, teach them only to separate recipients, and score both answers on the identical mapped question. \citet{cheng} provide functional evidence by transferring a factual subject state into a question already processed by the recipient. Baek et al.\ tested cross-family stitches on next-token loss and examined in-context graph questions \citep{baek}. \citet{translatent} evaluate tokenwise residual-stream translation on held-out language modeling. \citet{zhangxin} replace states across a prompt and test factual answer containment. Layer-specific grafting has transferred modular-addition behavior using learned translators \citep{zimmermann}. \citet{jlens} transferred an intermediate country across models even when the recipient was asked for a different attribute. This separates a subject cue from the source answer. A companion study assigned new facts only to the donor after alignment and transferred its updated entity state \citep{companion}. Here only the recipient learns the new facts, and its lower layers never read the question. Holding the whole mapped question fixed while changing the recipient's assignments tests whose particular learned value determines the answer. Our result extends the closed-form rotation and global scale of \citet{cheng} from a subject state to the entire processed question. Learned connectors can also let language models use specialist representations \citep{golkar}. PreLat also passes question-conditioned states between model families, using compressed latent slots and answer distillation \citep{lei}. Cross-family communication itself is therefore established. Our factual comparison concerns a single scaled rotation fitted from paired, unanswered inputs and facts taught only to the answerer after alignment.
+
+\citet{lin} show that successful soft-prompt skills can fail when combined. We ask how to change the representations that one model supplies to another. Following earlier work on teaching intermediate representations \citep{romero}, we give the reader an internal target. Here the teacher is a frozen copy of the same reader processing a decoded version of the input.
+
+\section{Conclusion}
+The same rotated question retrieved two different correct cities from two Qwen answerers on 549 of 1,024 questions. The reader supplied enough information to select the fact, and the recipient's training determined its value. A country and an attribute can serve as that retrieval key. The closed-form rotation and global scale that \emph{Plato's Key} used for a subject state are sufficient here for an entire processed prompt.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem[Bansal et~al.(2021)]{bansal}
+Yamini Bansal, Preetum Nakkiran, and Boaz Barak.
+\href{https://arxiv.org/abs/2106.07682}{Revisiting model stitching to compare neural representations}. \emph{NeurIPS}, 2021.
+\bibitem[Chen et~al.(2025)]{chen}
+Alan Chen, Jack Merullo, Alessandro Stolfo, and Ellie Pavlick.
+\href{https://arxiv.org/abs/2506.06609}{Transferring linear features across language models with model stitching}. \emph{NeurIPS}, 2025.
+\bibitem[Cheng et~al.(2026)]{cheng}
+Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau, and Christopher R\'e.
+\href{https://hazyresearch.stanford.edu/static/posts/2026-11-25-platos-key/platos_key.pdf}{Plato's Key: The shared geometry of language models}. Stanford University, 2026.
+\bibitem[Golkar et~al.(2026)]{golkar}
+Siavash Golkar, Jake Kovalic, and Shirley Ho.
+\href{https://arxiv.org/abs/2610.30215}{AI Mindmeld: A latent interconnect protocol}. arXiv:2610.30215, 2026.
+\bibitem[Huh et~al.(2024)]{huh}
+Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
+\href{https://proceedings.mlr.press/v235/huh24a.html}{Position: The Platonic Representation Hypothesis}. \emph{ICML}, 2024.
+\bibitem[Lei et~al.(2026)]{lei}
+Zhen Lei, Jingyang He, Xin Shu, and Ang Li.
+\href{https://arxiv.org/abs/2612.02983}{PreLat: Prefill states as latent messages between model families}. arXiv:2612.02983, 2026.
+\bibitem[Lin et~al.(2026)]{lin}
+Yan Lin, Zhongliang Guo, Jingyu Sun, Qiyan Zhao, Ruihong Zeng, Ying Chen, Zhengtao Yao, Yan Wen, Kunyu Peng, and Yuxia Wang.
+\href{https://arxiv.org/abs/2611.34398}{When skills fail to compose: Compatibility and retention in language models}. arXiv:2611.34398, 2026.
+\bibitem[Ribeiro et~al.(2020)]{ribeiro}
+Marco Tulio Ribeiro, Tongshuang Wu, Carlos Guestrin, and Sameer Singh.
+\href{https://aclanthology.org/2020.acl-main.442/}{Beyond Accuracy: Behavioral Testing of NLP Models with CheckList}. \emph{ACL}, 2020.
+\bibitem[Romero et~al.(2015)]{romero}
+Adriana Romero, Nicolas Ballas, Samira Ebrahimi Kahou, Antoine Chassang, Carlo Gatta, and Yoshua Bengio.
+\href{https://arxiv.org/abs/1412.6550}{FitNets: Hints for thin deep nets}. \emph{ICLR}, 2015.
+\bibitem[Baek et~al.(2025)]{baek} David D. Baek, Yuxiao Li, and Max Tegmark. \href{https://openreview.net/pdf?id=kecLW1WPC1}{Investigating representation universality: Case study on genealogical representations}. NeurIPS workshop, 2025.
+\bibitem[Greenhalgh et~al.(2026)]{translatent} Alexander D. Greenhalgh et al. \href{https://arxiv.org/abs/2612.09098}{TransLatent: A unified coordinate frame for the shared geometry of residual layer activations in language models}. 2026.
+\bibitem[Zhang and Xin(2026)]{zhangxin} Peiyan Zhang and Jason Xin. \href{https://arxiv.org/abs/2606.03280}{Auditing answer containment under cross-model activation replacement: A Pythia case study}. 2026.
+\bibitem[Zimmermann and Boussard(n.d.)]{zimmermann} Bastien Zimmermann and Matthieu Boussard. \href{https://openreview.net/pdf?id=IqYqXVmy0m}{Transplanting knowledge: A study on layer-specific grafting in LLMs}. OpenReview manuscript.
+\bibitem[Serdyuk and Ischenko(2026)]{jlens} Julian Serdyuk and Roman Ischenko. \href{https://arxiv.org/abs/2612.24054}{A shared vocabulary for latent thoughts: Training-free cross-model transfer of intermediate representations via Jacobian-lens directions}. 2026.
+\bibitem[Anonymous(2026)]{companion} Anonymous. Can language models transfer facts learned after alignment? Companion manuscript, 2026.
+\end{thebibliography}
+
+
+\clearpage
+\appendix
+\noindent\textbf{Appendix guide.} Training and scoring come first (Appendix~\ref{app:details}), followed by assignment-level results, wording tests and operator protocols (Appendix~\ref{app:operators}). Appendix~\ref{app:audit} separates open questions from completed tests.
+\section{Training and evaluation details}
+\label{app:details}
+
+\paragraph{Checkpoints.}
+We use the Hugging Face releases \href{https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct}{SmolLM2-1.7B-Instruct},
+\href{https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct}{Qwen2.5-1.5B-Instruct} and
+\href{https://huggingface.co/Qwen/Qwen3-1.7B-Base}{Qwen3-1.7B-Base}. For geography and recitation the pinned checkpoint commits begin \texttt{31b70e2e} (SmolLM2) and \texttt{989aa798} (Qwen2.5). Calibration prose comes from \href{https://arxiv.org/abs/1609.07843}{WikiText}. From the root of the extracted companion archive, run \verb|python3 rotation/report.py --complete| to reproduce the rotation results from the saved predictions. The script writes counts and percentages to \texttt{rotation/scores.csv} and paired intervals to \texttt{rotation/paired\_intervals.csv}. We cut each model after half its transformer blocks, rounding down. We use plain text without a chat template. We keep the input embeddings, output head and all blocks outside the specified training locations frozen.
+
+\paragraph{Scaled rotation.} Let $X,Y$ contain paired midpoint states as centered rows. For the thin decomposition $X^\top Y=U\Sigma V^\top$, we map a reader state $h$ to $\bar y+s(h-\bar x)UV^\top$, where $s=\|Y\|_F/\|X\|_F$. The rectangular map accommodates unequal widths; all its nonzero singular values equal $s$. The calibration means supply the translation. We fit each task and direction separately. Comparing this fit with weighted ridge changes the weighting as well as the geometric constraint.
+
+\paragraph{Ridge comparison.}
+Let \(x_i\) and \(y_i\) denote the two pretrained midpoint states at a common token end. We fit \(T(x)=Wx+b\) by minimizing
+\[
+ \sum_i a_i\|Wx_i+b-y_i\|_2^2+\rho\|W\|_F^2,\qquad
+ a_i=(\|y_i\|_2+10^{-6})^{-2}.
+\]
+We subtract weighted means, set \(\rho\) to \(10^{-4}\) times the mean diagonal of the weighted centered reader Gram matrix, solve in float32 and restore the intercept. The weights reduce the influence of high-norm target states. We pair token ends within the first 48 tokens per sequence for operators and 64 for geography and passage recitation. At inference we transform all reader positions in order. No matching to a second tokenization is required.
+
+\paragraph{Generating the examples.}
+We draw distinct two-digit numbers whose digits are in 1--9. We shuffle the 3,240 unordered pairs and randomly orient each pair. The first 512 pairs supply the calibration questions. We alternate among \texttt{\&\&\&}, \sym, \texttt{\%\%\%} and \texttt{@@@} across pairs. Calibration uses both colors and a uniformly sampled integer from 1,000 through 9,999 as a continuation. Blue uses the Red permutation rotated left by four places. In Figure~\ref{fig:handoff}, Red maps digits 1 through 9 to \texttt{893147526} and Blue to \texttt{475268931}. Changing only Red to Blue makes the pair 45 and 93, and the correct sum 138. Both readers again decoded the list correctly. Only the hybrid with state matching gave the correct sum.
+
+We reserve each test pair and its two decoded versions, rejecting overlaps with calibration and earlier reservations. We use 1,024 of the remaining pairs for the answerer and draw reader lists from the rest, excluding decoded overlaps with reserved pairs. Individual numbers can recur. For Table~\ref{tab:partners} we reserve all six decoded variants in a common split. This leaves 598, 594 and 572 list examples for the three readers. We verify identical parameter hashes for each reader and each answerer across its three partners.
+
+\paragraph{Optimization.}
+For operators we run 200 AdamW steps with learning rate \(10^{-4}\), weight decay 0.01, gradient norm clipping at 1 and batches of 32 lists or 48 operator questions. We use bfloat16 forward computation with float32 trainable parameters on H100 GPUs. In Equation~\ref{eq:loss}, the average includes padded positions. We use identical minibatch draws for paired losses. For state matching alone in Tables~\ref{tab:partners}--\ref{tab:patch} we use random four-digit suffixes, identical in the coded and clean inputs. For the output-loss comparison, both sequences end with the correct digits.
+
+\paragraph{Exact scoring.}
+Once a greedy prediction differs from the reference, the full string cannot be exact. We can therefore score all positions on the correct causal prefix and require agreement through the stop token. We use reader token IDs for the input and answerer IDs for the predictions. We also ran prefix-by-prefix generation, extending only still-correct sequences. The methods agreed on all 24,576 comparisons of the full hybrid in the four directions of Table~\ref{tab:patch} across two formats. In the broader wording panel they disagreed on 2 of 61,440 comparisons and in the additional model tests on 2 of 18,432. We report prefix-by-prefix results for those panels. Table~\ref{tab:main} uses causal scoring.
+
+
+\section{Variation across assignments and objectives}
+
+\paragraph{Which examples count?}
+We developed the experiments on an initial assignment and explored the training loss on three further assignments. We then repeated the comparison with the same list prefix for both tasks and three fresh seeds (Table~\ref{tab:seeds}). The restriction to lists both readers solved was an exploratory analysis. Table~\ref{tab:main} includes every question as well. The size of the gain varied, but the reader trained with state matching performed better on all six comparisons.
+
+\begin{table}[H]\tabs
+\caption{Results on the 658 lists both readers decoded correctly. Gains and intervals are in percentage points. Each list gives four questions. The two answerers share the same reader comparisons.}
+\label{tab:seeds}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Answerer & Seed & Output only & Combined & Gain & 95\% interval\\\midrule
+Qwen2.5 &2281&0/676&468/676&69.2&[67.8, 70.7]\\
+&2293&1/944&632/944&66.8&[65.2, 68.4]\\
+&2309&2/1,012&605/1,012&59.6&[57.8, 61.3]\\\midrule
+Qwen3 &2281&4/676&510/676&74.9&[74.1, 75.6]\\
+&2293&7/944&540/944&56.5&[54.2, 58.8]\\
+&2309&2/1,012&754/1,012&74.3&[73.1, 75.4]\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We resample 128 printed pairs with replacement 2,000 times per assignment, keeping all colors and operations for each pair together. In each draw we compute the paired accuracy difference on qualifying questions. The intervals describe uncertainty across pairs for the fitted models. They do not estimate variation across pretraining runs. In particular the 9,216 trials in Table~\ref{tab:partners} reuse the same printed pairs and six trained components.
+
+\paragraph{Why train on both objectives?}
+Table~\ref{tab:losscompare} compares four losses on the earlier assignments (67207, 67231 and 67339). Here the reader saw lists when tested alone and expressions when paired with Qwen3. We scored the reader's first four digits regardless of stopping. The hybrid had to give the exact answer and stop.
+
+\begin{table}[H]\tabs
+\caption{Changing the reader's loss on the earlier assignments. All four fits use the same training inputs and answer suffixes. The last column changes \emph{Evaluate} to a question beginning \emph{What is}.}
+\label{tab:losscompare}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+SmolLM2 training loss & Reader alone & Hybrid & Reworded hybrid\\\midrule
+Output only &83.6\%&0.9\%&1.1\%\\
+State matching only &0.0\%&88.9\%&75.7\%\\
+Output \(+\,10\times\) state matching &99.0\%&90.1\%&76.9\%\\
+Output \(+\,100\times\) state matching &96.0\%&89.3\%&74.8\%\\\bottomrule
+\end{tabular*}
+\end{table}
+
+With state matching alone the hybrid answered most questions correctly, even though the reader never printed the full decoded list correctly. We had not trained it to print the list. Conversely, one output-only reader printed all 256 lists correctly but enabled Qwen3 to answer only 15 of 1,024 operator questions. Adding state matching yielded 254 of 256 and 952 of 1,024 respectively. This prompted us to repeat the test with exactly the same list prefix for both tasks (Table~\ref{tab:main}).
+
+
+\section{Additional tests of the handoff}
+
+\paragraph{Question wording.}
+We kept the reader, answerer and map from Table~\ref{tab:patch} fixed and changed the question at test time. Table~\ref{tab:words} shows that the largest loss occurred when we placed the expression on a new line after the instruction. The intact answerer also lost accuracy, but the hybrid fell below 1\% for both answerers. These changes combine wording, order and line breaks. We cannot attribute the drop to any one of them.
+
+\begin{table}[H]\tabs
+\caption{Exact operator accuracy (\%). SmolLM2 reads the coded numbers in each hybrid. The intact answerer receives the decoded numbers. Each entry averages three assignments.}
+\label{tab:words}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Qwen2.5}&\multicolumn{2}{c}{Qwen3}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Question format & Hybrid & Intact & Hybrid & Intact\\\midrule
+Evaluate (original) &90.1&98.0&87.8&98.5\\
+What is \ldots? Give the integer. &71.7&76.4&78.0&68.6\\
+Calculate &60.5&60.0&89.6&84.3\\
+Solve &52.0&52.2&86.0&88.1\\
+Find the result of &60.3&69.7&62.4&85.4\\
+Compute &61.2&75.3&86.2&83.7\\
+Expression and equals sign &19.8&8.3&50.7&10.5\\
+Please tell me the value of \ldots &49.2&87.9&46.8&78.5\\
+Replace Answer with Result &82.4&97.2&85.8&98.6\\
+Find the answer, then expression &0.3&30.0&0.8&65.4\\\midrule
+Mean over nine changes &50.8&61.9&65.1&73.7\\\bottomrule
+\end{tabular*}
+\end{table}
+
+We also changed only the final instruction in Figure~\ref{fig:handoff} from \texttt{Apply \#\#\#.} to \texttt{Use the operator \#\#\#.} for the corresponding symbol. Across all questions the combined objective gave 29.9\% with Qwen2.5 and 54.1\% with Qwen3, down from 65.1\% and 69.0\%. The output-only hybrids remained below 0.5\%.
+
+\paragraph{Other models and controls.}
+With SmolLM2 reading, exact accuracy on the original expression format was 83.1\%, 90.1\% and 96.8\% with the 0.5B, 1.5B and 3B Qwen2.5-Instruct answerers. With Pythia-410M reading for Qwen3, it was 27.0\%. We split digits individually before Pythia tokenization. The corresponding handoff with decoded inputs already supplied reached only 63.4\%. This comparison changes model family, size and tokenization together.
+
+Across the four directions in Table~\ref{tab:patch}, fitting the map from the reader's static token embeddings yielded at most 0.7\% accuracy. Mismatching the calibration states by shifting the answerer rows by 367 gave at most 0.1\%. Restoring the answerer's two trained blocks to their initial weights also gave at most 0.1\%. Changing only the final prompt position gave at most 1.1\%.
+
+\paragraph{Alias assignment.}
+For Table~\ref{tab:facts} we drew four distinct countries from 50 for each identifier. We used three assignments (817, 833 and 853). Each had 100 aliases, two teams and four relations. We trained the reader by state matching for 300 steps on six neutral sentences per alias per team. The answerer learned the four facts under the real identifier with both team labels. We trained its final quarter for 160 steps with batches of 100 and learning rate \(3\times10^{-5}\). We calibrated on unrelated identifiers in unanswered prompts plus WikiText-2 training prefixes, keeping the midpoint cut fixed. Scoring the original predictions against the next relation for the same person gave 3.7\% and 3.3\% for Qwen2.5 and Qwen3. Scoring against the same relation on the other team gave 3.0\% and 3.5\%. The aliases and identifiers are synthetic labels drawn from shared single-token strings.
+
+\section{Operator design and partner controls}\label{app:operators}
+\subsection{Design of the complementary operator experiment}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+stage/.style={draw=transferblue!75,fill=transferblue!5,rounded corners=2pt,align=center,minimum height=10mm,inner sep=4pt},
+edge/.style={->,semithick,draw=controlgray}]
+\node[anchor=west] at (0,0) {\textbf{A\quad Can the reader decode the list on its own?}};
+\node[align=left,anchor=west] (a) at (0,-.88) {\texttt{Red: List 13 and 78.}\\\texttt{Answer:}};
+\node[stage,text width=4.4cm] (b) at (7.05,-.88) {SmolLM2\\all layers};
+\node[align=left] (c) at (12.02,-.88) {\textbf{8352}\\both readers correct};
+\draw[edge](a)--(b);\draw[edge](b)--(c);
+\draw[controlgray!35] (0,-1.75)--(13.85,-1.75);
+\node[anchor=west] at (0,-2.18) {\textbf{B\quad Can Qwen use the reader's work without seeing its answer?}};
+\node[align=left,anchor=west] (d) at (0,-3.35) {\texttt{Red: List 13 and 78.}\\\texttt{Answer:}\\\textcolor{transferblue}{\texttt{Apply \#\#\#.}}\\\textcolor{transferblue}{\texttt{Answer:}}};
+\node[stage,text width=1.82cm] (e) at (5.35,-3.35) {SmolLM2\\first half};
+\node[stage,text width=1.45cm,fill=black!3,draw=controlgray] (f) at (7.82,-3.35) {Frozen\\map};
+\node[stage,text width=1.85cm] (g) at (10.28,-3.35) {Qwen2.5\\second half};
+\node[align=center] (h) at (12.98,-3.35) {\textbf{135}\\with state\\matching};
+\draw[edge](d)--(e);\draw[edge](e)--(f);\draw[edge](f)--(g);\draw[edge](g)--(h);
+\end{tikzpicture}
+\caption{A held-out example. Both copies of SmolLM2 printed 8352 and stopped. We then repeated the same prefix and appended the instruction in blue. Only the copy trained with state matching enabled Qwen2.5 to return \(83+52=135\) exactly. Neither hybrid received the string 8352.}
+\label{fig:handoff}
+\end{figure}
+
+\paragraph{Fitting the operator transformation.}
+Before choosing what any color or symbol means, we run both pretrained models on the same 1,024 strings. They contain 512 number pairs under two colors, the four symbols, and random four-digit continuations. We fit one ridge map from the reader's midpoint to the answerer's midpoint, pairing tokens that end at the same character. We then freeze it. The transformation sees the format of the questions and where the answer digits go. This lets it learn where the digits occur without giving it the rule needed to predict them.
+
+\paragraph{Using the transformation.}
+At test time, the reader processes the entire prompt. We apply the same transformation to every token's hidden state and pass the resulting sequence to the answerer's upper half. The answerer's prediction head chooses the most likely token from its full vocabulary. To continue, we append that token's text to the prompt and repeat. The answerer's lower half never reads the prompt in the hybrid.
+
+\subsection{How the models learn the operator task}
+
+\paragraph{The reader.}
+We shuffle the digits 1 through 9. Under Red, 1 stands for the first digit in the shuffled list, 2 for the second, and so on. For Blue, we rotate the list by four places. Changing the color changes what the same digits mean. We train only the first three blocks of SmolLM2 on 1,024 examples of the form shown in Figure~\ref{fig:handoff}A and three variations. The reader must print the two decoded numbers together, then stop.
+
+\paragraph{The answerer.}
+We randomly assign four symbols to addition, absolute difference, writing the second number before the first, and alternating digits from the two numbers. For 83 and 52 the four answers are 135, 31, 5283 and 8532. We teach all four assignments together using 4,096 solved examples with ordinary numbers and a randomly chosen color. We update only the two blocks immediately after Qwen's midpoint. Qwen learns from examples without a written definition of any symbol.
+
+\subsection{What we change between the two readers}
+\label{sec:objective}
+
+We start from two identical copies of SmolLM2. Both receive the same examples in the same order. We train the first with next-token cross entropy on the decoded digits and the stop token. For the second, we add one requirement. When it reads \texttt{Red: List 13 and 78.}, we want it to form the states that the original SmolLM2 would have formed on \texttt{Red: List 83 and 52.}
+
+Let \(x\) be a coded training sequence of length \(n\) and \(x^\ast\) the same sequence with the two numbers decoded. Both end with the same correct answer during training. Let \(h_i(x)\) be the trained reader's midpoint state at position \(i\), and let \(h_i^0(x^\ast)\) be the corresponding state from the frozen original reader. We minimize
+\begin{equation}
+ L=L_{\rm output}+\lambda\,\frac{1}{n}\sum_{i=1}^n
+ w_i\frac{\|h_i(x)-h_i^0(x^\ast)\|_2^2}
+ {\max(\|h_i^0(x^\ast)\|_2^2,10^{-6})}.
+ \label{eq:loss}
+\end{equation}
+We weight positions where the token changes five times as much as all others. We use \(\lambda=0\) for output training alone and \(\lambda=10\) for the combined objective. The additional supervision comes entirely from decoded inputs and the original reader. Neither Qwen nor the map participates in the reader's training.
+
+\subsection{How we compare readers that give the same answer}
+
+A reader that decodes more lists correctly might also help Qwen solve more problems. To separate these effects, we first score all held-out lists. We then repeat the comparison on just those lists for which both readers print exactly the same correct four digits and stop. We append the operator instruction \emph{after} the entire list prompt. Causal attention therefore gives each reader exactly the same information at every position in that prefix as when we tested it alone.
+
+We test three new assignments of the codes and operations. Each has 128 held-out number pairs under both colors. We exclude the printed pairs and their decoded versions from the calibration and training pairs, including in reverse order. We ask for all four operations on each list. Each answer has to match every digit and stop at the correct point. Appendix~\ref{app:details} gives the split and scoring procedures.
+
+\subsection{Can we change partners without fitting the transformation again?}
+\label{sec:partners}
+
+The factual experiment shows that one model can provide a complete alias question to another model that stores the queried facts. We next test whether one frozen interface can support independently trained readers and operator-answerers. We therefore trained three SmolLM2 readers on different codes and three Qwen3 answerers on different meanings for the same symbols. We tried all nine combinations using one frozen transformation.
+
+For this experiment we used the shorter question form \texttt{Red: Evaluate 13 \#\#\# 78.} followed by a request for the integer result. We trained the readers by state matching alone on lists with random continuations. We also used a new split that reserved the test pairs under all three codes. The two experiments differ in wording, supervision and examples. We use the comparisons \emph{within} each experiment to measure the effect of changing partners or changing the training objective.
+
+\begin{table}[H]\tabs
+\caption{Swapping independently trained halves. Each cell gives exact accuracy (\%) on the same 128 printed pairs under two colors and four operators. The correct answers change with the pairing.}
+\label{tab:partners}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Qwen3 answerer}\\\cmidrule(l){2-4}
+SmolLM2 reader & Rule set 1 & Rule set 2 & Rule set 3\\\midrule
+Codebook 1 &98.7&90.5&96.3\\
+Codebook 2 &97.4&91.1&93.2\\
+Codebook 3 &95.6&91.9&95.2\\\bottomrule
+\end{tabular*}
+\end{table}
+
+All nine combinations exceeded 90\% accuracy. Together they answered 8,703 of 9,216 questions correctly (94.4\%). Changing the color while keeping the old answer as the scoring target reduced agreement with that answer to 1.8\%. Changing the symbol reduced it to 2 of 9,216. Both parts of the question influenced which answer the hybrid produced. Asking for all eight answers to be correct for a given pair was harder. The hybrids succeeded in 719 of 1,152 such groups (62.4\%).
+
+\subsection{Would it be enough to pass the numbers as text?}
+\label{sec:text}
+
+Table~\ref{tab:text} tests a text-only reconstruction. Perhaps the reader has simply made the decoded digits easy to read off at the four positions occupied by the original numbers. If so, we should be able to recover those digits one at a time and type them into Qwen ourselves.
+
+For each of the four positions we averaged the original reader's normalized states for each digit in the calibration prompts. At test time we took the trained reader's state at the same position and chose the digit whose average state had the highest cosine similarity. We replaced the four digits in the prompt with these predictions and gave the question to the full Qwen3 model.
+
+\begin{table}[H]\tabs
+\caption{Three ways to supply Qwen3 with the decoded numbers. All use the nine pairings in Table~\ref{tab:partners}. The second and third rows run Qwen3 from the input layer.}
+\label{tab:text}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+What Qwen3 receives & Original question & One rewording\\\midrule
+Transformed states at the midpoint &94.4\%&81.8\%\\
+Digits recovered from the reader, as text &99.4\%&74.6\%\\
+Correct digits supplied directly, as text &99.6\%&74.7\%\\\bottomrule
+\end{tabular*}
+\end{table}
+
+We recovered all four digits in 9,204 of 9,216 trials. On the original wording, this simple procedure outperformed the direct handoff. The ordering reversed on one rewording, driven by three pairings that shared the same answerer. The experiments show that a second model can continue from the first model's states. They also give us a simple account of what those states carry in this task.
+
+
+\subsection{Which parts of the reader's output does the answerer use?}
+\label{sec:patch}
+
+Reading the decoded numbers out of the hidden states tells us that they are available. To see whether the answerer actually uses those positions, we ran the trained and original readers on the same coded question. We took the four operand states from one reader and all remaining states from the other. We applied the same frozen transformation in each case.
+
+\begin{table}[H]\tabs
+\caption{Which states must change? Each column specifies the positions taken from the trained reader. All other positions come from the original reader. Entries are exact accuracy (\%) over three assignments per direction. This experiment uses separate fits from Table~\ref{tab:partners}.}
+\label{tab:patch}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Reader \toQ{} answerer & All & Digits only & All except digits & None\\\midrule
+SmolLM2 \toQ{} Qwen2.5 &90.1&63.3&1.1&1.0\\
+SmolLM2 \toQ{} Qwen3 &87.8&58.5&0.9&0.9\\
+Qwen2.5 \toQ{} SmolLM2 &85.6&66.3&0.8&0.9\\
+Qwen3 \toQ{} SmolLM2 &38.3&61.9&0.8&0.9\\\bottomrule
+\end{tabular*}
+\end{table}
+
+In all four directions, replacing just the trained reader's operand states with the original ones reduced accuracy to about 1\%. Keeping those four states alone recovered much of the performance. With Qwen3 reading for SmolLM2, keeping only those changes actually improved accuracy from 38.3\% to 61.9\%. The rest of the sequence can help or interfere, depending on which model reads first.
+
+
+\paragraph{What did the transformation learn?}
+Table~\ref{tab:calibration} varies the data used for operator calibration. For the operator experiment, we froze the transformation before selecting the correct answers. A counterhypothesis is that it only had to learn how the models represented the digits and symbols in particular places in a sentence. To test this, we changed the text used to fit the map, keeping the trained halves and test questions fixed.
+
+\begin{table}[H]\tabs
+\caption{Accuracy (\%) on the original operator questions after changing the calibration data. We use the same SmolLM2 readers as in Table~\ref{tab:patch}.}
+\label{tab:calibration}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+What the two models read during calibration & Qwen2.5 & Qwen3\\\midrule
+1,024 questions with random four-digit continuations &90.1&87.8\\
+128 questions with random four-digit continuations &77.1&79.8\\
+Questions ending just before the answer digits &47.2&46.9\\
+Same symbols, different question wording &23.2&48.8\\
+Ordinary arithmetic signs in place of invented symbols &17.0&19.2\\
+Unrelated prose alone &0.0&0.1\\\bottomrule
+\end{tabular*}
+\end{table}
+
+A random continuation cannot tell the model which solution is correct. It can show the map how the two models represent digits as they generate an answer. Removing those positions nearly halved accuracy. This also reduces the number of states available to fit the map. The results support a substantial role for the question format and leave open how much transfer relies on specific token correspondences.
+
+\section{What would distinguish sentence interpretation from a factual lookup?}
+\label{app:audit}
+The experiment establishes an interface behavior. We use paired behavioral tests in the spirit of \citet{ribeiro}. Every reader state is available to the answerer, whose lower layers never process the test question. Three stronger propositions require different evidence: that every state is needed, that the reader and answerer implement the same computation, and that the interface works on arbitrary prose. Model stitching already demonstrates functional compatibility \citep{bansal}, and affine stitching has transferred features between language models \citep{chen}. The distinction from subject-state transfer in \citet{cheng} is the information supplied to the recipient. The graft must supply both the subject and the request. The following tests specify how to challenge each part of that interpretation. Section~\ref{sec:audit} reports the interventions we ran. The designs below specify the remaining comparisons.
+
+\paragraph{Most informative next comparison.}
+On fresh assignments, cross full-state versus last-state versus two-span transfer with three questions about the same entity and relation: a canonical query, a lexically disjoint request, and a counterbalanced distractor request. Use two equally plausible entities and two equally plausible relations in the latter, and require all four requested answers. Fit and select every interface using other entities and templates. Evaluate a transparent entity--relation parser on the same prompts. If the compact inputs or parser match the full graft within a prespecified practically relevant margin, the results favor structured lookup. If full transfer wins on the counterbalanced requests where the intact recipient succeeds, that would motivate looking for the extra contextual information with the interventions below. Report paired intervals on the full set as well as on the native-correct subset; failure to detect a difference does not establish equivalence.
+
+\paragraph{1. Could the recipient recover only two labels?}
+A country identifier and a relation identifier suffice to solve this benchmark. Directly compare the graft with a reader that emits those two labels as text, a dictionary parser, a bag-of-words relation classifier, and the intact answerer given the gold labels in its training format. Fit classifiers and select their settings on disjoint subjects and phrasings. Give all methods the same test questions, allow an abstention, and count it as an error. Then construct pairs with the same words but opposite answers. Balance which entity and attribute are mentioned first, which are adjacent, and which is requested. Require all four answers when either choice can change independently. A parser matching the graft would establish a simpler sufficient explanation for this task. It would leave the cross-model handoff result intact.
+
+\paragraph{2. Which transferred states do causal work?}
+Keep the sequence length, position IDs and attention mask fixed. Use matched-length, grammatical prompt pairs that differ in just the country or just the relation. Replace mapped states for (i) the subject span, (ii) the relation span, (iii) both, (iv) the last token, or (v) all remaining positions. Run each interchange in both directions alongside a sham swap from the same prompt and an intact full-sequence swap. Score whether the output follows the fact specified by the replacement and whether untouched facts remain correct. Causal states after a changed word can retain its identity: repeat with the complete downstream suffix exchanged and report interactions. Include a subject-only patch into a recipient that has read the surrounding question itself, as in the subject-transfer baseline. Give this baseline credit for the native context it receives. A successful last-token or two-span graft would show how little of the sequence suffices. A failed zero-mask intervention alone is weak evidence because it can move states outside the answerer's normal input distribution.
+
+\paragraph{3. Who supplies the answer?}
+The conflicting-assignment experiment in Section~\ref{sec:audit} holds the reader and map fixed and changes the assigned city for every subject--attribute pair. To extend it, repeat the comparison across independently generated worlds, including new subject and city pools. Compare their predictions on byte-identical mapped inputs and count pairs where both follow their own assignment. Evaluate the original reader, original answerer, untrained graft and a constant prompt on these same assignments. Use identical city frequencies; measure exact strings, city ranks and earlier pretrained preferences. A consistent answer switch would locate the assignment-dependent information on the answerer side. It would still allow the reader to transmit a lookup key. To exclude leakage through calibration choices, sample calibration subjects, fit the map, save its hash, and only then draw the secret assignment seed independently. In the present geography code, evaluation names are excluded and an intermediate calibration-name filter uses words from target texts. The filter depends on the vocabulary rather than the pairing between subjects and cities. Our reassignment holds that vocabulary fixed. A prospectively blind seed would provide a stronger audit trail.
+
+\paragraph{4. Is the bridge translating shared geometry or learning a task-specific code?}
+Cross the calibration corpus (matched question frames, new frames with the same relations, disjoint relations, unrelated prose) with map capacity (mean and scale alone, scaled orthogonal map on a shared-rank subspace, rank-constrained ridge and full ridge). Equalize the number of aligned token endpoints and the mix of positions; count fitted scalars and report the singular spectrum. Include a norm-matched random map, a mean-only output, and within-frame subject shuffles matched on token length. The current mispairing control keeps prose aligned and shifts question rows; it can retain relation and position signals. It is a structured control, not a chance floor. Lock hyperparameters on separate relations, then test several fresh assignments with identical weights for each bridge. A low-rank map fitted on unrelated prose that approaches full ridge would be stronger evidence for a reusable geometry. A large matched-frame advantage would favor task-specific calibration.
+
+\paragraph{5. Do the two halves share computation or only a vocabulary?}
+Fit bridges from input token embeddings alone, from a reader with randomized transformer blocks and intact embeddings, and from pretrained readers at the embedding layer, quarter depth, midpoint and three-quarter depth. Pair native self-grafts and same-width random controls at each cut. Match bridge data, scale and parameter budget. First keep the fact-writing layers above every tested cut so the answerer owns the same facts at every depth; then separately vary the writing layers. Stratify by shared token strings, relative token counts, name length and answer length. Match positions by character endpoint versus span pooling on a tokenizer-disagreement subset. Gains over the embedding-only bridge on lexically disjoint prompts would implicate contextual computation. Successful activation handoff alone does not imply that individual weights or blocks can be transplanted.
+
+\paragraph{6. Are held-out templates an adequate language test?}
+In the current design the assignments are taught explicitly. What is held out is a handful of prompt frames; no new fact can be inferred from an arbitrary city assignment. Have independent authors write questions without seeing the training frames or model outputs. Lock separate families for development and final testing. Include indirect requests, distractor countries, reordered clauses, negation and requests referring back to an earlier sentence. Match length and token overlap across minimal pairs and have a second annotator verify that each has one answer. Report per-family and worst-family results, alongside native ceilings. A failure shared with the intact model limits what can be attributed to the interface. Repeat the design on ordinary names and a second domain, with previously unknown assignments and a separate natural-facts panel measuring pretrained recall.
+
+\paragraph{7. Does bank size, training or checkpoint choice drive the effect?}
+A two-country bank gives a relation-only rule a 50\% ceiling. To separate entity competition from attribute count, cross 2, 8 and 32 subjects with 2, 4 and 8 relations. Balance the answer pool within conditions and include an easy, single-token name panel. Use a nested subset of the same assignments. Compare fixed exposures per fact with fixed total optimization steps, use several learning rates selected only on development banks, and show native acquisition alongside graft recall. Report ordinary held-out prose loss and unrelated question answering before and after each fit. Repeat the primary design in both directions with a third independently pretrained family, base and instruction-tuned counterparts, and at least one larger checkpoint. Use the same questions in every direction. The current 64 independently fitted answerers per direction establish a bank-level result; they do not establish 1,024-fact simultaneous capacity or generality across model families.
+
+\paragraph{8. Are scoring and uncertainty distorting the comparison?}
+Make complete greedy generation with EOS the primary outcome. In parallel report normalized answer text, first-token accuracy, teacher-forced answer likelihood, full-vocabulary rank and forced choice among the bank's cities. Inspect errors separately for wrong subject, wrong relation, wrong bank, correct answer with an extra suffix, and stopping failures. Verify implementation with native split versus unsplit logits, single versus padded-batch inference, correct causal offsets and prefix-only versus cached-full-string next-token logits. Audit retokenization of generated byte fragments and multi-token city names by comparing decoded strings at every handoff. Forced choice tests discrimination; it can give good scores to a model that rarely generates the city. For generation beyond city names, stratify by target length, report exact-prefix survival and compare native and graft predictions under identical gold prefixes. Report all denominators, including banks the native model failed to learn. Estimate paired differences by resampling complete fitted banks. Repeat with independently sampled assignments, calibration corpora and optimization seeds; use the entire checkpoint pair as the unit for cross-family claims. Reserve one primary contrast before examining the new panel and control multiplicity for secondary confirmatory tests. An interval over banks alone conditions on the selected model pair, map and wording.
+
+\paragraph{9. What practical or mechanistic advantage is being claimed?}
+Compare direct text delivery, a reader that emits a structured text request, the intact answerer, a task-trained latent connector such as PreLat \citep{lei}, and the state graft under matched inference and reported training budgets. Include a nearest-neighbor calibration-state translator to test whether interpolation over similar strings is sufficient. Report latency, alignment cost, bytes per handoff, peak memory and native-task retention. Disclose when text delivery exposes information unavailable to the original graft; present it as a baseline for usefulness. On the operator task, match teacher calls, training tokens, layers and optimization budgets across output-only and state-matching readers; include shuffled and unrelated state targets and report both all-example accuracy and the same-correct-prefix subset. These tests address an engineering advantage and a training-objective effect, respectively. Neither follows from successful factual recall.
+
+\end{document}

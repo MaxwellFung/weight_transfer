@@ -1,0 +1,54 @@
+✓ Initialized. View run at https://modal.com/apps/maxwellfung/main/ap-14H6dBUgukb4A1X23Ge988
+✓ Created objects.
+├── ✓ Uploaded /Users/maxwellfung/platos_investigation/weight_transfer/compositi
+└── ✓ Created Function run.
+sm q15 2293 frozen
+sm q3b 2281 frozen
+sm q15 2281 frozen
+sm q3b 2293 frozen
+sm reader 1024 0.016213204711675644
+sm reader 1024 0.017895855009555817
+sm reader 1024 0.017895855009555817
+sm reader 1024 0.016213204711675644
+q15 answerer 0.03284987807273865
+q15 answerer 0.004244567826390266
+q3b answerer 2.1445171114464756e-06
+q3b answerer 0.0017326216911897063
+sm q15 0 {'native': [256, 256, 255, 217], 'no_decode': [0, 0, 8, 15], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 8], 'generic': [0, 0, 18, 212], 'template': [256, 0, 254, 211], 'static': [0, 0, 1, 9], 'shuffle': [0, 0, 0, 6], 'bare': [0, 0, 228, 206], 'other_format': [227, 0, 46, 209], 'unseen_symbols': [1, 0, 0, 140], 'incidental': [0, 0, 127, 13], 'small': [232, 0, 252, 198], 'greedy': [256, 0, 254, 211], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 8, 12], 'untrained': [0, 0, 8, 17], 'operand_only': [5, 0, 253, 210], 'except_operand': [0, 0, 8, 15], 'last': [0, 0, 8, 16], 'clean_bridge': [256, 0, 254, 213]}
+sm q15 0 {'native': [256, 256, 254, 248], 'no_decode': [0, 0, 6, 10], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 1, 16], 'generic': [0, 0, 129, 31], 'template': [256, 256, 254, 23], 'static': [0, 0, 2, 10], 'shuffle': [0, 0, 0, 0], 'bare': [0, 7, 242, 14], 'other_format': [0, 0, 254, 13], 'unseen_symbols': [0, 0, 164, 13], 'incidental': [0, 0, 187, 10], 'small': [250, 253, 252, 18], 'greedy': [256, 256, 254, 23], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 12], 'untrained': [0, 0, 6, 10], 'operand_only': [243, 228, 254, 20], 'except_operand': [0, 0, 6, 8], 'last': [0, 0, 6, 12], 'clean_bridge': [256, 256, 254, 19]}
+sm q3b 0 {'native': [256, 256, 256, 256], 'no_decode': [0, 0, 6, 10], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 25, 29, 9], 'generic': [0, 1, 103, 97], 'template': [256, 256, 256, 79], 'static': [0, 0, 3, 5], 'shuffle': [0, 0, 0, 3], 'bare': [0, 14, 252, 20], 'other_format': [173, 0, 256, 74], 'unseen_symbols': [1, 0, 230, 15], 'incidental': [0, 0, 254, 10], 'small': [256, 254, 255, 14], 'greedy': [256, 256, 256, 79], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 12], 'untrained': [0, 0, 6, 9], 'operand_only': [196, 228, 256, 54], 'except_operand': [0, 0, 6, 9], 'last': [0, 0, 6, 9], 'clean_bridge': [256, 256, 255, 62]}
+sm q3b 0 {'native': [256, 256, 256, 255], 'no_decode': [0, 0, 8, 18], 'reader_alone': [0, 0, 0, 0], 'prose': [1, 5, 0, 15], 'generic': [3, 10, 3, 222], 'template': [247, 20, 256, 254], 'static': [0, 0, 2, 13], 'shuffle': [0, 0, 0, 10], 'bare': [0, 0, 254, 253], 'other_format': [61, 18, 2, 246], 'unseen_symbols': [0, 18, 2, 223], 'incidental': [8, 75, 0, 8], 'small': [164, 46, 255, 247], 'greedy': [247, 20, 256, 254], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 8, 7], 'untrained': [0, 0, 8, 16], 'operand_only': [4, 10, 254, 255], 'except_operand': [0, 0, 8, 16], 'last': [0, 0, 8, 16], 'clean_bridge': [248, 23, 256, 254]}
+sm q15 1 {'native': [1, 17, 9, 215], 'no_decode': [0, 0, 1, 16], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 4, 207], 'template': [5, 0, 14, 214], 'static': [0, 0, 1, 6], 'shuffle': [0, 0, 0, 8], 'bare': [0, 0, 0, 204], 'other_format': [9, 0, 18, 208], 'unseen_symbols': [0, 0, 8, 141], 'incidental': [4, 0, 143, 12], 'small': [1, 0, 38, 198], 'greedy': [5, 0, 14, 214], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 2, 13], 'untrained': [0, 0, 1, 14], 'operand_only': [0, 0, 11, 214], 'except_operand': [1, 0, 1, 15], 'last': [0, 0, 1, 14], 'clean_bridge': [4, 0, 15, 217]}
+sm q15 1 {'native': [10, 6, 140, 249], 'no_decode': [0, 0, 4, 10], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 1, 3, 4], 'generic': [0, 0, 79, 76], 'template': [1, 29, 157, 31], 'static': [0, 0, 3, 12], 'shuffle': [0, 0, 0, 0], 'bare': [0, 1, 200, 22], 'other_format': [0, 0, 236, 15], 'unseen_symbols': [0, 0, 131, 15], 'incidental': [0, 0, 104, 11], 'small': [4, 9, 189, 33], 'greedy': [1, 29, 157, 31], 'base_answerer': [0, 0, 0, 2], 'wrong_code': [0, 0, 3, 11], 'untrained': [0, 0, 4, 12], 'operand_only': [0, 8, 154, 46], 'except_operand': [0, 0, 3, 12], 'last': [0, 0, 4, 11], 'clean_bridge': [2, 19, 156, 41]}
+sm q15 2293 0 238
+sm q3b 1 {'native': [256, 254, 156, 8], 'no_decode': [0, 0, 6, 9], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 4, 6, 12], 'generic': [1, 17, 110, 189], 'template': [256, 256, 256, 11], 'static': [0, 0, 2, 5], 'shuffle': [0, 0, 2, 3], 'bare': [0, 1, 250, 162], 'other_format': [20, 5, 250, 14], 'unseen_symbols': [0, 0, 238, 23], 'incidental': [0, 0, 101, 82], 'small': [256, 246, 256, 5], 'greedy': [256, 256, 256, 11], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 4], 'untrained': [0, 0, 6, 11], 'operand_only': [91, 218, 256, 14], 'except_operand': [0, 0, 6, 10], 'last': [0, 0, 6, 9], 'clean_bridge': [256, 256, 256, 7]}
+sm q3b 1 {'native': [7, 8, 250, 252], 'no_decode': [0, 0, 8, 18], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 1], 'generic': [0, 3, 3, 241], 'template': [2, 17, 173, 254], 'static': [0, 0, 5, 13], 'shuffle': [0, 0, 0, 8], 'bare': [0, 0, 248, 253], 'other_format': [2, 13, 2, 248], 'unseen_symbols': [0, 16, 0, 230], 'incidental': [2, 100, 0, 8], 'small': [10, 47, 46, 247], 'greedy': [2, 17, 173, 254], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 6, 7], 'untrained': [0, 0, 7, 16], 'operand_only': [0, 0, 158, 254], 'except_operand': [0, 0, 6, 16], 'last': [0, 0, 7, 16], 'clean_bridge': [1, 16, 164, 254]}
+sm q15 2281 0 169
+sm q15 2293 10 253
+sm q3b 2281 0 169
+saved sm_q15_2293_0 61.42373609542847
+sm q3b 2293 0 238
+sm q15 2281 10 256
+sm q3b 2309 frozen
+saved sm_q15_2281_0 70.6093213558197
+sm q3b 2281 10 256
+sm reader 1024 0.02060820534825325
+saved sm_q3b_2281_0 74.09870505332947
+sm q3b 2293 10 253
+sm q15 2309 frozen
+saved sm_q3b_2293_0 77.87790656089783
+q3b answerer 0.006988670211285353
+sm reader 1024 0.02060820534825325
+q15 answerer 0.016330424696207047
+sm q3b 0 {'native': [256, 256, 256, 241], 'no_decode': [0, 0, 6, 9], 'reader_alone': [0, 0, 0, 0], 'prose': [19, 6, 0, 8], 'generic': [5, 43, 83, 41], 'template': [255, 46, 255, 237], 'static': [0, 0, 2, 11], 'shuffle': [0, 0, 2, 6], 'bare': [1, 1, 235, 236], 'other_format': [185, 18, 157, 18], 'unseen_symbols': [0, 33, 79, 30], 'incidental': [62, 41, 0, 9], 'small': [254, 138, 254, 229], 'greedy': [255, 46, 255, 237], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 18], 'untrained': [0, 0, 6, 9], 'operand_only': [18, 43, 255, 236], 'except_operand': [0, 0, 6, 9], 'last': [0, 0, 6, 9], 'clean_bridge': [256, 50, 255, 240]}
+sm q15 0 {'native': [256, 256, 252, 244], 'no_decode': [0, 0, 6, 11], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 1, 0, 9], 'generic': [0, 0, 52, 249], 'template': [256, 0, 255, 243], 'static': [0, 0, 1, 12], 'shuffle': [0, 0, 0, 8], 'bare': [0, 0, 255, 236], 'other_format': [254, 0, 29, 247], 'unseen_symbols': [2, 0, 2, 252], 'incidental': [0, 0, 0, 220], 'small': [215, 0, 253, 208], 'greedy': [256, 0, 255, 243], 'base_answerer': [0, 0, 0, 1], 'wrong_code': [0, 0, 0, 21], 'untrained': [0, 0, 6, 10], 'operand_only': [6, 0, 255, 244], 'except_operand': [0, 0, 6, 10], 'last': [0, 0, 6, 10], 'clean_bridge': [256, 0, 255, 241]}
+sm q3b 1 {'native': [15, 0, 2, 237], 'no_decode': [0, 0, 1, 9], 'reader_alone': [0, 0, 0, 0], 'prose': [24, 2, 0, 7], 'generic': [0, 3, 108, 58], 'template': [0, 12, 234, 235], 'static': [0, 0, 3, 11], 'shuffle': [0, 0, 1, 6], 'bare': [0, 0, 165, 235], 'other_format': [1, 12, 143, 12], 'unseen_symbols': [0, 13, 83, 32], 'incidental': [55, 40, 0, 9], 'small': [4, 30, 234, 227], 'greedy': [0, 12, 234, 235], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 17], 'untrained': [0, 0, 5, 9], 'operand_only': [0, 4, 239, 235], 'except_operand': [0, 0, 5, 9], 'last': [0, 0, 5, 9], 'clean_bridge': [0, 14, 236, 239]}
+sm q3b 2309 0 254
+sm q15 1 {'native': [2, 9, 252, 249], 'no_decode': [0, 0, 6, 10], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 15, 246], 'template': [2, 0, 184, 249], 'static': [0, 0, 2, 16], 'shuffle': [0, 0, 0, 0], 'bare': [0, 0, 41, 247], 'other_format': [7, 0, 6, 250], 'unseen_symbols': [2, 0, 1, 251], 'incidental': [0, 0, 0, 222], 'small': [0, 0, 7, 222], 'greedy': [2, 0, 184, 249], 'base_answerer': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 21], 'untrained': [0, 0, 6, 10], 'operand_only': [0, 0, 231, 248], 'except_operand': [0, 0, 6, 10], 'last': [0, 0, 6, 10], 'clean_bridge': [2, 0, 232, 245]}
+sm q3b 2309 10 255
+saved sm_q3b_2309_0 60.716294288635254
+sm q15 2309 0 254
+sm q15 2309 10 255
+saved sm_q15_2309_0 66.77621746063232
+Stopping app - local entrypoint completed.
+✓ App completed. View run at https://modal.com/apps/maxwellfung/main/ap-14H6dBUgukb4A1X23Ge988

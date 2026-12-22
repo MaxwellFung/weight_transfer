@@ -1,0 +1,142 @@
+✓ Initialized. View run at https://modal.com/apps/maxwellfung/main/ap-bu75OO05ahyIvDz10Htf0J
+✓ Created objects.
+├── ✓ Uploaded /Users/maxwellfung/platos_investigation/weight_transfer/relations
+├── ✓ Created Function check.
+└── ✓ Created Function run.
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.25s/it]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+q15 q05 [21000, 14806]
+
+sm q05 [21000, 14452]
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+q30 q05 [21000, 14806]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.26it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.22it/s]
+sm q15 [21000, 14452]
+
+q30 q15 [21000, 14806]
+q3b q05 [21000, 14806]
+q05 q15 [21000, 14806]
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.20s/it]
+q15 q30 [21000, 14806]
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.03it/s]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.00s/it]
+
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.44s/it]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.07s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.12s/it]
+q30 q3b [21000, 14806]
+sm q30 [21000, 14452]
+q3b q15 [21000, 14806]
+
+q15 q3b [21000, 14806]
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+q30 sm [21000, 14432]
+p16 q05 [21000, 13361]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.63s/it]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.25s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+q05 q30 [21000, 14806]
+sm q3b [21000, 14452]
+q30 p16 [21000, 13351]
+q15 sm [21000, 14432]
+sm p16 [21000, 13491]
+q3b q30 [21000, 14806]
+q15 p16 [21000, 13351]
+q30 p41 [21000, 13351]
+sm p41 [21000, 13491]
+p16 q15 [21000, 13361]
+
+q05 q3b [21000, 14806]
+q15 p41 [21000, 13351]
+q3b sm [21000, 14432]
+q30 base [21000, 14806]
+q30 all frozen
+sm base [21000, 14452]
+sm all frozen
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+q3b p16 [21000, 13351]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.00s/it]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.71s/it]
+q15 base [21000, 14806]
+q15 all frozen
+q05 sm [21000, 14432]
+p16 q30 [21000, 13361]
+q3b p41 [21000, 13351]
+q05 p16 [21000, 13351]
+q3b base [21000, 14806]
+q3b all frozen
+q05 p41 [21000, 13351]
+p16 q3b [21000, 13361]
+q05 base [21000, 14806]
+q05 all frozen
+p16 sm [21000, 13479]
+p16 p41 [21000, 13961]
+sm 2 18 694113 0 {'native': 1000, 'q05_matched': 252, 'q05_wrong': 134, 'q05_prose': 27, 'q15_matched': 391, 'q15_wrong': 175, 'q15_prose': 14, 'q30_matched': 236, 'q30_wrong': 99, 'q30_prose': 25, 'q3b_matched': 179, 'q3b_wrong': 76, 'q3b_prose': 20, 'p16_matched': 48, 'p16_wrong': 51, 'p16_prose': 30, 'p41_matched': 40, 'p41_wrong': 42, 'p41_prose': 11, 'base_matched': 383, 'base_wrong': 181, 'base_prose': 22}
+p16 base [21000, 13361]
+p16 all frozen
+q30 2 27 694113 0 {'native': 1000, 'q05_matched': 549, 'q05_wrong': 323, 'q05_prose': 356, 'q15_matched': 617, 'q15_wrong': 358, 'q15_prose': 422, 'q3b_matched': 539, 'q3b_wrong': 228, 'q3b_prose': 302, 'sm_matched': 538, 'sm_wrong': 254, 'sm_prose': 258, 'p16_matched': 348, 'p16_wrong': 206, 'p16_prose': 136, 'p41_matched': 95, 'p41_wrong': 57, 'p41_prose': 30, 'base_matched': 621, 'base_wrong': 366, 'base_prose': 445}
+q15 2 21 694113 0 {'native': 1000, 'q05_matched': 665, 'q05_wrong': 357, 'q05_prose': 315, 'q30_matched': 734, 'q30_wrong': 342, 'q30_prose': 152, 'q3b_matched': 566, 'q3b_wrong': 234, 'q3b_prose': 304, 'sm_matched': 618, 'sm_wrong': 237, 'sm_prose': 85, 'p16_matched': 128, 'p16_wrong': 93, 'p16_prose': 89, 'p41_matched': 51, 'p41_wrong': 58, 'p41_prose': 10, 'base_matched': 1000, 'base_wrong': 916, 'base_prose': 1000}
+sm 2 18 694113 1 {'native': 1000, 'q05_matched': 266, 'q05_wrong': 132, 'q05_prose': 23, 'q15_matched': 369, 'q15_wrong': 171, 'q15_prose': 17, 'q30_matched': 225, 'q30_wrong': 107, 'q30_prose': 28, 'q3b_matched': 175, 'q3b_wrong': 97, 'q3b_prose': 26, 'p16_matched': 43, 'p16_wrong': 43, 'p16_prose': 28, 'p41_matched': 42, 'p41_wrong': 44, 'p41_prose': 9, 'base_matched': 361, 'base_wrong': 176, 'base_prose': 12}
+q3b 2 21 694113 0 {'native': 1000, 'q05_matched': 617, 'q05_wrong': 301, 'q05_prose': 378, 'q15_matched': 694, 'q15_wrong': 332, 'q15_prose': 213, 'q30_matched': 653, 'q30_wrong': 288, 'q30_prose': 48, 'sm_matched': 512, 'sm_wrong': 206, 'sm_prose': 61, 'p16_matched': 66, 'p16_wrong': 47, 'p16_prose': 22, 'p41_matched': 30, 'p41_wrong': 28, 'p41_prose': 0, 'base_matched': 703, 'base_wrong': 333, 'base_prose': 261}
+p16 2 9 694113 0 {'native': 661, 'q05_matched': 153, 'q05_wrong': 84, 'q05_prose': 51, 'q15_matched': 163, 'q15_wrong': 97, 'q15_prose': 53, 'q30_matched': 160, 'q30_wrong': 72, 'q30_prose': 75, 'q3b_matched': 151, 'q3b_wrong': 77, 'q3b_prose': 58, 'sm_matched': 182, 'sm_wrong': 76, 'sm_prose': 69, 'p41_matched': 84, 'p41_wrong': 43, 'p41_prose': 42, 'base_matched': 154, 'base_wrong': 92, 'base_prose': 52}
+q05 2 18 694113 0 {'native': 1000, 'q15_matched': 709, 'q15_wrong': 336, 'q15_prose': 318, 'q30_matched': 638, 'q30_wrong': 274, 'q30_prose': 87, 'q3b_matched': 569, 'q3b_wrong': 198, 'q3b_prose': 297, 'sm_matched': 625, 'sm_wrong': 244, 'sm_prose': 88, 'p16_matched': 278, 'p16_wrong': 145, 'p16_prose': 125, 'p41_matched': 50, 'p41_wrong': 38, 'p41_prose': 26, 'base_matched': 715, 'base_wrong': 329, 'base_prose': 366}
+sm 2 18 824091 0 {'native': 1000, 'q05_matched': 230, 'q05_wrong': 119, 'q05_prose': 23, 'q15_matched': 353, 'q15_wrong': 155, 'q15_prose': 25, 'q30_matched': 189, 'q30_wrong': 96, 'q30_prose': 26, 'q3b_matched': 143, 'q3b_wrong': 70, 'q3b_prose': 22, 'p16_matched': 57, 'p16_wrong': 51, 'p16_prose': 31, 'p41_matched': 42, 'p41_wrong': 41, 'p41_prose': 12, 'base_matched': 364, 'base_wrong': 154, 'base_prose': 28}
+p16 2 9 694113 1 {'native': 713, 'q05_matched': 172, 'q05_wrong': 93, 'q05_prose': 52, 'q15_matched': 172, 'q15_wrong': 83, 'q15_prose': 44, 'q30_matched': 146, 'q30_wrong': 83, 'q30_prose': 60, 'q3b_matched': 163, 'q3b_wrong': 74, 'q3b_prose': 77, 'sm_matched': 194, 'sm_wrong': 80, 'sm_prose': 76, 'p41_matched': 110, 'p41_wrong': 74, 'p41_prose': 41, 'base_matched': 181, 'base_wrong': 91, 'base_prose': 47}
+q15 2 21 694113 1 {'native': 1000, 'q05_matched': 606, 'q05_wrong': 305, 'q05_prose': 282, 'q30_matched': 642, 'q30_wrong': 301, 'q30_prose': 162, 'q3b_matched': 522, 'q3b_wrong': 182, 'q3b_prose': 281, 'sm_matched': 554, 'sm_wrong': 222, 'sm_prose': 97, 'p16_matched': 116, 'p16_wrong': 73, 'p16_prose': 69, 'p41_matched': 54, 'p41_wrong': 49, 'p41_prose': 4, 'base_matched': 1000, 'base_wrong': 905, 'base_prose': 998}
+q30 2 27 694113 1 {'native': 1000, 'q05_matched': 534, 'q05_wrong': 342, 'q05_prose': 359, 'q15_matched': 627, 'q15_wrong': 347, 'q15_prose': 446, 'q3b_matched': 535, 'q3b_wrong': 259, 'q3b_prose': 351, 'sm_matched': 533, 'sm_wrong': 242, 'sm_prose': 273, 'p16_matched': 376, 'p16_wrong': 249, 'p16_prose': 135, 'p41_matched': 81, 'p41_wrong': 74, 'p41_prose': 27, 'base_matched': 634, 'base_wrong': 347, 'base_prose': 479}
+q3b 2 21 694113 1 {'native': 1000, 'q05_matched': 646, 'q05_wrong': 297, 'q05_prose': 357, 'q15_matched': 727, 'q15_wrong': 321, 'q15_prose': 206, 'q30_matched': 658, 'q30_wrong': 277, 'q30_prose': 41, 'sm_matched': 530, 'sm_wrong': 186, 'sm_prose': 50, 'p16_matched': 67, 'p16_wrong': 37, 'p16_prose': 17, 'p41_matched': 19, 'p41_wrong': 13, 'p41_prose': 1, 'base_matched': 722, 'base_wrong': 335, 'base_prose': 262}
+p16 2 9 824091 0 {'native': 664, 'q05_matched': 164, 'q05_wrong': 95, 'q05_prose': 50, 'q15_matched': 165, 'q15_wrong': 86, 'q15_prose': 42, 'q30_matched': 149, 'q30_wrong': 82, 'q30_prose': 57, 'q3b_matched': 131, 'q3b_wrong': 62, 'q3b_prose': 68, 'sm_matched': 183, 'sm_wrong': 85, 'sm_prose': 72, 'p41_matched': 114, 'p41_wrong': 56, 'p41_prose': 46, 'base_matched': 161, 'base_wrong': 92, 'base_prose': 45}
+sm 2 18 824091 1 {'native': 1000, 'q05_matched': 243, 'q05_wrong': 159, 'q05_prose': 18, 'q15_matched': 360, 'q15_wrong': 165, 'q15_prose': 19, 'q30_matched': 225, 'q30_wrong': 116, 'q30_prose': 32, 'q3b_matched': 186, 'q3b_wrong': 94, 'q3b_prose': 21, 'p16_matched': 58, 'p16_wrong': 44, 'p16_prose': 20, 'p41_matched': 40, 'p41_wrong': 35, 'p41_prose': 21, 'base_matched': 369, 'base_wrong': 172, 'base_prose': 16}
+saved sm 102.23785476
+p41 q05 [21000, 13361]
+q15 2 21 824091 0 {'native': 1000, 'q05_matched': 579, 'q05_wrong': 299, 'q05_prose': 275, 'q30_matched': 645, 'q30_wrong': 308, 'q30_prose': 187, 'q3b_matched': 540, 'q3b_wrong': 205, 'q3b_prose': 277, 'sm_matched': 530, 'sm_wrong': 239, 'sm_prose': 96, 'p16_matched': 110, 'p16_wrong': 73, 'p16_prose': 76, 'p41_matched': 54, 'p41_wrong': 50, 'p41_prose': 5, 'base_matched': 1000, 'base_wrong': 887, 'base_prose': 1000}
+p16 2 9 824091 1 {'native': 728, 'q05_matched': 172, 'q05_wrong': 90, 'q05_prose': 54, 'q15_matched': 168, 'q15_wrong': 90, 'q15_prose': 46, 'q30_matched': 161, 'q30_wrong': 76, 'q30_prose': 69, 'q3b_matched': 140, 'q3b_wrong': 59, 'q3b_prose': 64, 'sm_matched': 188, 'sm_wrong': 70, 'sm_prose': 80, 'p41_matched': 94, 'p41_wrong': 50, 'p41_prose': 50, 'base_matched': 169, 'base_wrong': 82, 'base_prose': 41}
+p41 q15 [21000, 13361]
+saved p16 99.207996133
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 78.12it/s]
+p41 q30 [21000, 13361]
+q30 2 27 824091 0 {'native': 999, 'q05_matched': 561, 'q05_wrong': 343, 'q05_prose': 439, 'q15_matched': 657, 'q15_wrong': 378, 'q15_prose': 481, 'q3b_matched': 575, 'q3b_wrong': 273, 'q3b_prose': 332, 'sm_matched': 582, 'sm_wrong': 265, 'sm_prose': 279, 'p16_matched': 361, 'p16_wrong': 240, 'p16_prose': 208, 'p41_matched': 103, 'p41_wrong': 57, 'p41_prose': 26, 'base_matched': 671, 'base_wrong': 391, 'base_prose': 504}
+q05 2 18 694113 1 {'native': 1000, 'q15_matched': 653, 'q15_wrong': 319, 'q15_prose': 335, 'q30_matched': 630, 'q30_wrong': 292, 'q30_prose': 100, 'q3b_matched': 521, 'q3b_wrong': 217, 'q3b_prose': 284, 'sm_matched': 582, 'sm_wrong': 212, 'sm_prose': 67, 'p16_matched': 232, 'p16_wrong': 132, 'p16_prose': 120, 'p41_matched': 52, 'p41_wrong': 37, 'p41_prose': 36, 'base_matched': 656, 'base_wrong': 327, 'base_prose': 374}
+p41 q3b [21000, 13361]
+base q05 [21000, 14806]
+p41 sm [21000, 13479]
+p41 p16 [21000, 13961]
+base q15 [21000, 14806]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 63.36it/s]
+p41 base [21000, 13361]
+p41 all frozen
+q3b 2 21 824091 0 {'native': 1000, 'q05_matched': 610, 'q05_wrong': 298, 'q05_prose': 327, 'q15_matched': 712, 'q15_wrong': 315, 'q15_prose': 211, 'q30_matched': 671, 'q30_wrong': 264, 'q30_prose': 42, 'sm_matched': 503, 'sm_wrong': 191, 'sm_prose': 51, 'p16_matched': 49, 'p16_wrong': 31, 'p16_prose': 17, 'p41_matched': 21, 'p41_wrong': 14, 'p41_prose': 0, 'base_matched': 707, 'base_wrong': 321, 'base_prose': 283}
+base q30 [21000, 14806]
+base q3b [21000, 14806]
+base sm [21000, 14432]
+q15 2 21 824091 1 {'native': 1000, 'q05_matched': 601, 'q05_wrong': 329, 'q05_prose': 271, 'q30_matched': 652, 'q30_wrong': 344, 'q30_prose': 141, 'q3b_matched': 557, 'q3b_wrong': 249, 'q3b_prose': 271, 'sm_matched': 573, 'sm_wrong': 236, 'sm_prose': 109, 'p16_matched': 99, 'p16_wrong': 73, 'p16_prose': 75, 'p41_matched': 65, 'p41_wrong': 45, 'p41_prose': 8, 'base_matched': 1000, 'base_wrong': 919, 'base_prose': 998}
+base p16 [21000, 13351]
+saved q15 131.65429839200002
+base p41 [21000, 13351]
+base all frozen
+p41 2 18 694113 0 {'native': 1000, 'q05_matched': 104, 'q05_wrong': 64, 'q05_prose': 28, 'q15_matched': 84, 'q15_wrong': 66, 'q15_prose': 34, 'q30_matched': 129, 'q30_wrong': 67, 'q30_prose': 25, 'q3b_matched': 96, 'q3b_wrong': 62, 'q3b_prose': 27, 'sm_matched': 123, 'sm_wrong': 75, 'sm_prose': 30, 'p16_matched': 184, 'p16_wrong': 114, 'p16_prose': 59, 'base_matched': 79, 'base_wrong': 63, 'base_prose': 32}
+q30 2 27 824091 1 {'native': 998, 'q05_matched': 529, 'q05_wrong': 330, 'q05_prose': 382, 'q15_matched': 617, 'q15_wrong': 362, 'q15_prose': 419, 'q3b_matched': 540, 'q3b_wrong': 264, 'q3b_prose': 369, 'sm_matched': 525, 'sm_wrong': 262, 'sm_prose': 299, 'p16_matched': 320, 'p16_wrong': 184, 'p16_prose': 144, 'p41_matched': 68, 'p41_wrong': 57, 'p41_prose': 18, 'base_matched': 616, 'base_wrong': 370, 'base_prose': 443}
+saved q30 139.31896643
+q05 2 18 824091 0 {'native': 1000, 'q15_matched': 680, 'q15_wrong': 308, 'q15_prose': 333, 'q30_matched': 645, 'q30_wrong': 284, 'q30_prose': 88, 'q3b_matched': 547, 'q3b_wrong': 226, 'q3b_prose': 305, 'sm_matched': 552, 'sm_wrong': 212, 'sm_prose': 72, 'p16_matched': 276, 'p16_wrong': 153, 'p16_prose': 108, 'p41_matched': 46, 'p41_wrong': 37, 'p41_prose': 29, 'base_matched': 686, 'base_wrong': 328, 'base_prose': 372}
+q3b 2 21 824091 1 {'native': 1000, 'q05_matched': 642, 'q05_wrong': 332, 'q05_prose': 371, 'q15_matched': 719, 'q15_wrong': 343, 'q15_prose': 214, 'q30_matched': 674, 'q30_wrong': 276, 'q30_prose': 56, 'sm_matched': 568, 'sm_wrong': 207, 'sm_prose': 54, 'p16_matched': 66, 'p16_wrong': 41, 'p16_prose': 20, 'p41_matched': 31, 'p41_wrong': 24, 'p41_prose': 0, 'base_matched': 726, 'base_wrong': 340, 'base_prose': 280}
+saved q3b 143.692754409
+p41 2 18 694113 1 {'native': 1000, 'q05_matched': 109, 'q05_wrong': 73, 'q05_prose': 29, 'q15_matched': 97, 'q15_wrong': 69, 'q15_prose': 39, 'q30_matched': 129, 'q30_wrong': 60, 'q30_prose': 33, 'q3b_matched': 122, 'q3b_wrong': 61, 'q3b_prose': 33, 'sm_matched': 112, 'sm_wrong': 63, 'sm_prose': 30, 'p16_matched': 172, 'p16_wrong': 102, 'p16_prose': 57, 'base_matched': 91, 'base_wrong': 69, 'base_prose': 35}
+base 2 21 694113 0 {'native': 1000, 'q05_matched': 635, 'q05_wrong': 371, 'q05_prose': 309, 'q15_matched': 1000, 'q15_wrong': 907, 'q15_prose': 1000, 'q30_matched': 699, 'q30_wrong': 341, 'q30_prose': 195, 'q3b_matched': 592, 'q3b_wrong': 229, 'q3b_prose': 331, 'sm_matched': 637, 'sm_wrong': 271, 'sm_prose': 96, 'p16_matched': 169, 'p16_wrong': 130, 'p16_prose': 93, 'p41_matched': 57, 'p41_wrong': 48, 'p41_prose': 4}
+p41 2 18 824091 0 {'native': 1000, 'q05_matched': 104, 'q05_wrong': 67, 'q05_prose': 28, 'q15_matched': 82, 'q15_wrong': 70, 'q15_prose': 30, 'q30_matched': 118, 'q30_wrong': 70, 'q30_prose': 30, 'q3b_matched': 109, 'q3b_wrong': 58, 'q3b_prose': 30, 'sm_matched': 116, 'sm_wrong': 69, 'sm_prose': 23, 'p16_matched': 177, 'p16_wrong': 104, 'p16_prose': 59, 'base_matched': 98, 'base_wrong': 54, 'base_prose': 34}
+q05 2 18 824091 1 {'native': 1000, 'q15_matched': 697, 'q15_wrong': 335, 'q15_prose': 321, 'q30_matched': 667, 'q30_wrong': 261, 'q30_prose': 101, 'q3b_matched': 569, 'q3b_wrong': 217, 'q3b_prose': 302, 'sm_matched': 581, 'sm_wrong': 221, 'sm_prose': 72, 'p16_matched': 222, 'p16_wrong': 115, 'p16_prose': 120, 'p41_matched': 31, 'p41_wrong': 24, 'p41_prose': 31, 'base_matched': 692, 'base_wrong': 331, 'base_prose': 385}
+saved q05 173.228965698
+p41 2 18 824091 1 {'native': 1000, 'q05_matched': 110, 'q05_wrong': 68, 'q05_prose': 28, 'q15_matched': 101, 'q15_wrong': 57, 'q15_prose': 42, 'q30_matched': 140, 'q30_wrong': 72, 'q30_prose': 44, 'q3b_matched': 97, 'q3b_wrong': 57, 'q3b_prose': 23, 'sm_matched': 135, 'sm_wrong': 79, 'sm_prose': 33, 'p16_matched': 179, 'p16_wrong': 119, 'p16_prose': 57, 'base_matched': 107, 'base_wrong': 65, 'base_prose': 42}
+saved p41 72.76066101699999
+base 2 21 694113 1 {'native': 1000, 'q05_matched': 569, 'q05_wrong': 288, 'q05_prose': 263, 'q15_matched': 999, 'q15_wrong': 844, 'q15_prose': 999, 'q30_matched': 620, 'q30_wrong': 281, 'q30_prose': 163, 'q3b_matched': 521, 'q3b_wrong': 174, 'q3b_prose': 297, 'sm_matched': 528, 'sm_wrong': 221, 'sm_prose': 125, 'p16_matched': 173, 'p16_wrong': 91, 'p16_prose': 79, 'p41_matched': 64, 'p41_wrong': 54, 'p41_prose': 7}
+base 2 21 824091 0 {'native': 1000, 'q05_matched': 580, 'q05_wrong': 335, 'q05_prose': 341, 'q15_matched': 998, 'q15_wrong': 874, 'q15_prose': 998, 'q30_matched': 655, 'q30_wrong': 321, 'q30_prose': 181, 'q3b_matched': 515, 'q3b_wrong': 229, 'q3b_prose': 289, 'sm_matched': 524, 'sm_wrong': 219, 'sm_prose': 104, 'p16_matched': 131, 'p16_wrong': 97, 'p16_prose': 117, 'p41_matched': 59, 'p41_wrong': 46, 'p41_prose': 6}
+base 2 21 824091 1 {'native': 1000, 'q05_matched': 578, 'q05_wrong': 338, 'q05_prose': 258, 'q15_matched': 1000, 'q15_wrong': 878, 'q15_prose': 997, 'q30_matched': 626, 'q30_wrong': 312, 'q30_prose': 169, 'q3b_matched': 563, 'q3b_wrong': 250, 'q3b_prose': 273, 'sm_matched': 543, 'sm_wrong': 242, 'sm_prose': 96, 'p16_matched': 145, 'p16_wrong': 101, 'p16_prose': 83, 'p41_matched': 73, 'p41_wrong': 51, 'p41_prose': 5}
+saved base 118.35322284299998
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at https://modal.com/apps/maxwellfung/main/ap-bu75OO05ahyIvDz10Htf0J

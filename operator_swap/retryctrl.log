@@ -1,0 +1,121 @@
+✓ Initialized. View run at https://modal.com/apps/maxwellfung/main/ap-DJgkazGZCKPusrRmo56kKp
+✓ Created objects.
+├── ✓ Uploaded /Users/maxwellfung/platos_investigation/weight_transfer/operator_
+└── ✓ Created Function run.
+['q15', 'base'] [13, 13] [1536, 1536]
+calibrated ['q15', 'base'] [0.5, 0.5] 27423
+['q15', 'base'] smoke test passed
+['q15', 'base'] [0.5, 0.5] q15 base [(0, 0), (0, 22), (0, 95)]
+['q15', 'base'] [20, 20] [1536, 1536]
+calibrated ['q15', 'base'] [0.75, 0.75] 27423
+['q15', 'base'] smoke test passed
+['q15', 'base'] [0.5, 0.5] train 0 0 3.191808718838729e-05
+['q15', 'base'] [0.5, 0.5] q15 own0 ['q15', 'base'] [0.75, 0.75] q15 base [(0, 0), (0, 22), (0, 95)]
+[(256, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] train 0 1 2.8010890673613176e-05
+['q15', 'base'] [0.5, 0.5] q15 own1 [(0, 0), (256, 256), (0, 0)]
+['q15', 'base'] [0.5, 0.5] base base [(0, 0), (0, 0), (0, 66)]
+['q15', 'base'] [0.75, 0.75] train 0 0 5.448581578093581e-05
+['q15', 'base'] [0.75, 0.75] q15 own0 [(256, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] train 1 0 5.990258387100766e-07
+['q15', 'base'] [0.5, 0.5] base own0 [(256, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.75, 0.75] train 0 1 2.0763796783285215e-05
+['q15', 'base'] [0.75, 0.75] q15 own1 [(0, 0), (256, 256), (0, 0)]
+['q15', 'base'] [0.5, 0.5] train 1 1 1.6838302485666645e-07
+['q15', 'base'] [0.75, 0.75] base base [(0, 0), (0, 0), (0, 66)]
+['q15', 'base'] [0.5, 0.5] base own1 [(0, 0), (256, 256), (0, 0)]
+['q15', 'base'] [0.5, 0.5] q15 raw_base [(0, 0), (0, 20), (0, 95)]
+['q15', 'base'] [0.5, 0.5] q15 raw_reverse [(0, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] q15 raw_forward [(0, 0), (0, 256), (0, 0)]
+['q15', 'base'] [0.5, 0.5] q15 rotation_base [(0, 0), (0, 4), (0, 93)]
+['q15', 'base'] [0.5, 0.5] q15 rotation_reverse [(0, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] q15 rotation_forward [(0, 0), (0, 256), (0, 0)]
+['q15', 'base'] [0.5, 0.5] q15 ridge_base [(0, 0), (0, 0), (0, 94)]
+['q15', 'base'] [0.5, 0.5] q15 ridge_reverse [(0, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] q15 ridge_forward [(0, 0), (0, 256), (0, 0)]
+['q15', 'base'] [0.5, 0.5] q15 full_base [(0, 0), (0, 0), (0, 92)]
+['q15', 'base'] [0.5, 0.5] q15 full_reverse [(0, 185), (0, 1), (0, 84)]
+['q15', 'base'] [0.5, 0.5] q15 full_forward [(0, 0), (0, 169), (0, 7)]
+['q15', 'base'] [0.5, 0.5] base raw_base [(0, 0), (0, 0), (0, 77)]
+['q15', 'base'] [0.5, 0.5] base raw_reverse [(256, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] base raw_forward [(0, 0), (256, 256), (0, 0)]
+['q15', 'base'] [0.75, 0.75] train 1 0 2.6828940917766886e-06
+['q15', 'base'] [0.5, 0.5] base rotation_base [(0, 0), (0, 4), (11, 82)]
+['q15', 'base'] [0.5, 0.5] base rotation_reverse [(256, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.75, 0.75] base own0 [(256, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] base rotation_forward [(0, 0), (256, 256), (0, 0)]
+['q15', 'base'] [0.5, 0.5] base ridge_base [(0, 0), (0, 0), (0, 71)]
+['q15', 'base'] [0.5, 0.5] base ridge_reverse [(256, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] base ridge_forward [(0, 0), (256, 256), (0, 0)]
+['q15', 'base'] [0.5, 0.5] base full_base [(0, 0), (0, 0), (0, 85)]
+['q15', 'base'] [0.5, 0.5] base full_reverse [(0, 0), (0, 0), (0, 0)]
+['q15', 'base'] [0.5, 0.5] base full_forward [(0, 0), (0, 0), (0, 0)]
+saved q15_base_14_14 38.621309995651245
+['q15', 'base'] [24, 24] [1536, 1536]
+calibrated ['q15', 'base'] [0.9, 0.9] 27423
+['q15', 'base'] smoke test passed
+['q15', 'base'] [0.9, 0.9] q15 base [(0, 0), (0, 22), (0, 95)]
+['q15', 'base'] [0.75, 0.75] train 1 1 1.3703058357350528e-05
+['q15', 'base'] [0.75, 0.75] base own1 [(0, 0), (256, 256), (0, 0)]
+['q15', 'base'] [0.75, 0.75] q15 raw_base [(0, 0), (0, 21), (0, 95)]
+['q15', 'base'] [0.75, 0.75] q15 raw_reverse [(0, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.9, 0.9] train 0 0 0.00011727396486094221
+['q15', 'base'] [0.75, 0.75] q15 raw_forward [(0, 0), (0, 256), (0, 0)]
+['q15', 'base'] [0.9, 0.9] q15 own0 [(255, 255), (0, 0), (1, 5)]
+['q15', 'base'] [0.75, 0.75] q15 rotation_base [(0, 0), (0, 31), (0, 87)]
+['q15', 'base'] [0.75, 0.75] q15 rotation_reverse [(0, 255), (0, 0), (0, 0)]
+['q15', 'base'] [0.75, 0.75] q15 rotation_forward [(0, 0), (0, 256), (0, 0)]
+['q15', 'base'] [0.75, 0.75] q15 ridge_base [(0, 0), (0, 0), (0, 94)]
+['q15', 'base'] [0.9, 0.9] train 0 1 7.179674867074937e-05
+['q15', 'base'] [0.9, 0.9] q15 own1 [(0, 0), (256, 256), (0, 0)]
+['q15', 'base'] [0.75, 0.75] q15 ridge_reverse['q15', 'base'] [0.9, 0.9] base base [(0, 0), (0, 0), (0, 66)]
+ [(0, 39), (0, 0), (0, 0)]
+['q15', 'base'] [0.75, 0.75] q15 ridge_forward [(0, 0), (0, 253), (0, 0)]
+['q15', 'base'] [0.75, 0.75] q15 full_base [(0, 0), (0, 0), (0, 69)]
+['q15', 'base'] [0.75, 0.75] q15 full_reverse [(0, 3), (0, 0), (0, 0)]
+['q15', 'base'] [0.9, 0.9] train 1 ['q15', 'base'] [0.75, 0.75] q15 full_forward [(0, 0), (0, 65), (0, 0)]
+0 7.688866389798932e-06
+['q15', 'base'] [0.9, 0.9] base own0 [(256, 256), (0, 0), (0, 1)]
+['q15', 'base'] [0.75, 0.75] base raw_base [(0, 0), (0, 0), (0, 71)]
+['q15', 'base'] [0.75, 0.75] base raw_reverse [(234, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.75, 0.75] base raw_forward [(0, 0), (255, 256), (0, 0)]
+['q15', 'base'] [0.75, 0.75] base rotation_base [(0, 0), (0, 0), (0, 90)]
+['q15', 'base'] [0.9, 0.9] train 1 1 3.3378316857124446e-06
+['q15', 'base'] [0.9, 0.9] base own1 [(0, 0), (256, 256), (2, 2)]
+['q15', 'base'] [0.75, 0.75] base rotation_reverse [(157, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.9, 0.9] q15 raw_base [(0, 0), (0, 23), (0, 95)]
+['q15', 'base'] [0.9, 0.9] q15 raw_reverse [(0, 256), (0, 0), (0, 1)]
+['q15', 'base'] [0.75, 0.75] base rotation_forward [(0, 0), (255, 256), (0, 0)]
+['q15', 'base'] [0.9, 0.9] q15 raw_forward [(0, 0), (0, 256), (0, 18)]
+['q15', 'base'] [0.9, 0.9] q15 rotation_base [(0, 0), (0, 20), (0, 94)]
+['q15', 'base'] [0.75, 0.75] base ridge_base [(0, 0), (0, 0), (0, 11)]
+['q15', 'base'] [0.9, 0.9] q15 rotation_reverse [(0, 255), (0, 1), (0, 1)]
+['q15', 'base'] [0.9, 0.9] q15 rotation_forward [(0, 0), (0, 256), (0, 7)]
+['q15', 'base'] [0.75, 0.75] base ridge_reverse [(67, 72), (0, 1), (0, 0)]
+['q15', 'base'] [0.9, 0.9] q15 ridge_base [(0, 0), (0, 19), (0, 95)]
+['q15', 'base'] [0.9, 0.9] q15 ridge_reverse [(0, 255), (0, 0), (0, 1)]
+['q15', 'base'] [0.75, 0.75] base ridge_forward [(0, 0), (234, 234), (0, 0)]
+['q15', 'base'] [0.9, 0.9] q15 ridge_forward [(0, 0), (0, 254), (0, 5)]
+['q15', 'base'] [0.9, 0.9] q15 full_base [(0, 0), (0, 8), (0, 93)]
+['q15', 'base'] [0.75, 0.75] base full_base [(0, 0), (0, 0), (0, 0)]
+['q15', 'base'] [0.9, 0.9] q15 full_reverse [(0, 254), (0, 1), (0, 1)]
+['q15', 'base'] [0.9, 0.9] q15 full_forward [(0, 0), (0, 255), (0, 4)]
+['q15', 'base'] [0.75, 0.75] base full_reverse [(0, 0), (0, 0), (0, 0)]
+['q15', 'base'] [0.9, 0.9] base raw_base [(0, 0), (0, 0), (0, 69)]
+['q15', 'base'] [0.9, 0.9] base ['q15', 'base'] [0.75, 0.75] base full_forward [(0, 0), (0, 0), (0, 0)]
+saved q15_base_21_21 59.68138575553894
+raw_reverse [(97, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.9, 0.9] base raw_forward [(0, 0), (245, 256), (0, 0)]
+['q15', 'base'] [0.9, 0.9] base rotation_base [(0, 0), (0, 0), (0, 81)]
+['q15', 'base'] [0.9, 0.9] base rotation_reverse [(134, 256), (0, 0), (0, 0)]
+['q15', 'base'] [0.9, 0.9] base rotation_forward [(0, 0), (254, 256), (0, 0)]
+['q15', 'base'] [0.9, 0.9] base ridge_base [(0, 0), (0, 0), (3, 72)]
+['q15', 'base'] [0.9, 0.9] base ridge_reverse [(195, 252), (0, 0), (1, 2)]
+['q15', 'base'] [0.9, 0.9] base ridge_forward [(0, 0), (252, 255), (0, 0)]
+['q15', 'base'] [0.9, 0.9] base full_base [(0, 0), (0, 0), (0, 40)]
+['q15', 'base'] [0.9, 0.9] base full_reverse [(0, 225), (0, 1), (0, 0)]
+saved q15_base_25_25 27.108439922332764
+['q15', 'base'] [0.9, 0.9] base full_forward [(0, 0), (34, 235), (0, 0)]
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-21T22:50:26+0800 Timed out waiting for final app logs.
+✓ App completed. View run at https://modal.com/apps/maxwellfung/main/ap-DJgkazGZCKPusrRmo56kKp

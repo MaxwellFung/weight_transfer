@@ -1,0 +1,25 @@
+. 4
+confirm 12
+controls 6
+joint 3
+cross 9
+aliases 6
+shared 4
+more 9
+panel 6
+prefix 6
+('sm', 'q3b') 0 {'native': 98.47, 'greedy': 87.79, 'untrained': 0.91, 'wrong_code': 1.04, 'operand_only': 58.5, 'except_operand': 0.91, 'base_answerer': 0.07}
+('sm', 'q3b') 1 {'native': 68.62, 'greedy': 77.96, 'untrained': 0.98, 'wrong_code': 1.04, 'operand_only': 51.2, 'except_operand': 0.91, 'base_answerer': 0}
+('sm', 'q15') 0 {'native': 97.98, 'greedy': 90.07, 'untrained': 1.01, 'wrong_code': 1.01, 'operand_only': 63.28, 'except_operand': 1.11, 'base_answerer': 0}
+('sm', 'q15') 1 {'native': 76.43, 'greedy': 71.68, 'untrained': 1.11, 'wrong_code': 1.04, 'operand_only': 55.11, 'except_operand': 1.04, 'base_answerer': 0}
+('q15', 'sm') 0 {'native': 98.24, 'greedy': 85.61, 'untrained': 0.88, 'wrong_code': 0.94, 'operand_only': 66.31, 'except_operand': 0.81, 'base_answerer': 0}
+('q15', 'sm') 1 {'native': 66.89, 'greedy': 72.62, 'untrained': 0.91, 'wrong_code': 0.94, 'operand_only': 51.4, 'except_operand': 0.88, 'base_answerer': 0}
+('q3b', 'sm') 0 {'native': 98.24, 'greedy': 38.31, 'untrained': 0.88, 'wrong_code': 0.65, 'operand_only': 61.88, 'except_operand': 0.81, 'base_answerer': 0}
+('q3b', 'sm') 1 {'native': 66.89, 'greedy': 33.59, 'untrained': 0.98, 'wrong_code': 0.68, 'operand_only': 33.82, 'except_operand': 1.01, 'base_answerer': 0}
+Greedy disagreements 0 24576
+controls greedy differences 0 12288
+panel greedy differences 2 61440
+more greedy differences 2 18432
+joint greedy differences 0 6144
+prefix greedy differences 0 12288
+crossed checksums 3 3

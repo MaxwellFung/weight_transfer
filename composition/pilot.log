@@ -1,0 +1,30 @@
+✓ Initialized. View run at https://modal.com/apps/maxwellfung/main/ap-vKYBtbFgbEFM6ctBl8jK78
+✓ Created objects.
+├── ✓ Uploaded /Users/maxwellfung/platos_investigation/weight_transfer/compositi
+└── ✓ Created Function run.
+sm q3b 67201 frozen
+sm q15 67201 frozen
+sm q3b 67201 frozen
+sm q15 67201 frozen
+sm reader 1024 0.01440945453941822
+sm reader 1024 0.01440945453941822
+sm reader 1024 0.01440945453941822
+sm reader 1024 0.01440945453941822
+q15 answerer 0.07231450080871582
+q3b answerer 0.0001197904275613837
+q3b answerer 0.0001551288878545165
+q15 answerer 0.04485534131526947
+sm q15 0 {'native': [256, 256, 255, 236], 'no_decode': [1, 1, 1, 18], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 0, 0], 'template': [0, 0, 0, 0], 'static': [0, 0, 0, 0], 'shuffle': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 0], 'untrained': [0, 0, 0, 0], 'clean_bridge': [0, 0, 0, 0]}
+sm q3b 0 {'native': [256, 256, 256, 255], 'no_decode': [1, 1, 1, 17], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 0, 0], 'template': [0, 0, 0, 0], 'static': [0, 0, 0, 0], 'shuffle': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 0], 'untrained': [0, 0, 0, 0], 'clean_bridge': [0, 0, 0, 0]}
+sm q15 0 {'native': [256, 256, 253, 244], 'no_decode': [1, 1, 1, 16], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 0, 0], 'template': [0, 0, 0, 0], 'static': [0, 0, 0, 0], 'shuffle': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 0], 'untrained': [0, 0, 0, 0], 'clean_bridge': [0, 0, 0, 0]}
+sm q3b 0 {'native': [256, 256, 256, 254], 'no_decode': [1, 1, 1, 17], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 0, 0], 'template': [0, 0, 0, 0], 'static': [0, 0, 0, 0], 'shuffle': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 0], 'untrained': [0, 0, 0, 0], 'clean_bridge': [0, 0, 0, 0]}
+sm q15 1 {'native': [256, 198, 251, 241], 'no_decode': [1, 1, 1, 16], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 0, 0], 'template': [0, 0, 0, 0], 'static': [0, 0, 0, 0], 'shuffle': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 0], 'untrained': [0, 0, 0, 0], 'clean_bridge': [0, 0, 0, 0]}
+saved sm_q15_67201_0 49.85451126098633
+sm q3b 1 {'native': [242, 256, 256, 193], 'no_decode': [1, 1, 1, 15], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 0, 0], 'template': [0, 0, 0, 0], 'static': [0, 0, 0, 0], 'shuffle': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 0], 'untrained': [0, 0, 0, 0], 'clean_bridge': [0, 0, 0, 0]}
+saved sm_q3b_67201_0 54.73620939254761
+sm q15 1 {'native': [255, 256, 229, 241], 'no_decode': [1, 1, 1, 17], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 0, 0], 'template': [0, 0, 0, 0], 'static': [0, 0, 0, 0], 'shuffle': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 0], 'untrained': [0, 0, 0, 0], 'clean_bridge': [0, 0, 0, 0]}
+saved sm_q15_67201_1 54.128336668014526
+sm q3b 1 {'native': [254, 256, 255, 213], 'no_decode': [1, 1, 1, 12], 'reader_alone': [0, 0, 0, 0], 'prose': [0, 0, 0, 0], 'generic': [0, 0, 0, 0], 'template': [0, 0, 0, 0], 'static': [0, 0, 0, 0], 'shuffle': [0, 0, 0, 0], 'wrong_code': [0, 0, 0, 0], 'untrained': [0, 0, 0, 0], 'clean_bridge': [0, 0, 0, 0]}
+saved sm_q3b_67201_1 56.49846148490906
+Stopping app - local entrypoint completed.
+✓ App completed. View run at https://modal.com/apps/maxwellfung/main/ap-vKYBtbFgbEFM6ctBl8jK78
