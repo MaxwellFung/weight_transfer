@@ -1,9 +1,0 @@
-test,answerer,rotation_minus,banks,difference_pp,percentile_2.5,percentile_97.5
-Both conflicting answers,Qwen2.5,matched,64,7.81,4.69,11.04
-Both conflicting answers,Qwen2.5,rotation_wrong,64,53.61,49.12,58.2
-Both conflicting answers,SmolLM2,matched,64,1.37,-0.88,3.61
-Both conflicting answers,SmolLM2,rotation_wrong,64,13.96,11.43,16.7
-Original facts,Qwen2.5,matched,64,6.54,4.0,9.18
-Original facts,Qwen2.5,rotation_wrong,64,74.02,70.21,77.64
-Original facts,SmolLM2,matched,64,2.44,0.1,4.79
-Original facts,SmolLM2,rotation_wrong,64,35.94,32.62,39.16

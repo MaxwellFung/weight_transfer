@@ -1,0 +1,38 @@
+{
+  "passages.json": {
+    "path": "blind/passages.json",
+    "sha256": "64b2110d8cdbfea6ac99663262006937306327053889e6734fc259808a912d15"
+  },
+  "models.json": {
+    "path": "relations/sweep/models.json",
+    "sha256": "297c131e44f08e5e588398b9bdfabada743ac448739f78a2417b51df0604b003"
+  },
+  "eval_text.json": {
+    "path": "blind/review/eval_text.json",
+    "sha256": "1e4cc31aaaa4e9b6d72afab9479db4e934f7d6d49d1187302f477a1b43dadd70"
+  },
+  "texts.txt": {
+    "path": "recitation/texts.txt",
+    "sha256": "edff1dec13da80b07de8e7a96578afba850bf0ee29c271c6d2c3cd7068472409"
+  },
+  "questions.json": {
+    "path": "atlas_facts/attributes/questions.json",
+    "sha256": "9c3ee364bb1555fd24a7fffebfb6a54820524fbbece43eb0fe4d1c2fed42b27a"
+  },
+  "reassigned.json": {
+    "path": "atlas_facts/attribute_reassigned/questions.json",
+    "sha256": "209d96a050a1088b0f41fbf6e54f9125f989580ecded7ab1913f6e148295e92f"
+  },
+  "source.json": {
+    "path": "atlas_facts/source.json",
+    "sha256": "c797b5f888bc70043756d44367012441078d0c6c122671d68a8493f13e5e7e8d"
+  },
+  "pool_source.json": {
+    "path": "relations/result_1_mixed.json",
+    "sha256": "218bfe091db4aa07a70d63276c7d46fc675062b933c8c72afe4b2e1837633c08"
+  },
+  "frozen_rotation.pt": {
+    "path": "composition/neutral_results/frozen_rotation.pt",
+    "sha256": "af8442259a8d01e21bdbe5fe35db68271a6841cb93cb064422fa92f075fc4b1f"
+  }
+}
